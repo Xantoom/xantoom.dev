@@ -131,7 +131,8 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
 
 - **Privacy:** no cookies, no third-party requests on page load except the cookieless
   Cloudflare Web Analytics beacon (production builds only, `BaseHead.astro`). Fonts are
-  self-hosted (Astro Fonts API). Anything embedded from another site loads only after a
+  self-hosted (Astro Fonts API): Inter for text, JetBrains Mono for code (SF Pro was dropped for its
+  licence). Anything embedded from another site loads only after a
   user action (see `YouTube.astro`). The only browser storage is `localStorage.theme`.
   If this ever changes, update the privacy pages in both languages.
 - **Security:** Astro generates a hash-based CSP (`security.csp` in `astro.config.mjs`).
@@ -158,6 +159,8 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
   reader ("tu", "vous", "you"): write impersonally; the author may speak as "je"/"I". Both themes must be checked for every UI change.
   Avoid generic "AI-looking" UI: no gradient text, no glassmorphism cards, no emoji icons,
   no decorative blobs.
+- **Legal:** the author's full name appears only once, as GDPR data controller in
+  `src/content/pages/*/privacy.md` (art. 13). The legal notice stays anonymous (LCEN art. 1-1).
 - **i18n:** every visible string goes through `useTranslations()`; never hardcode French
   or English in a component.
 - **Repository hygiene:** this repo is public. No brainstorming, plans or scratch notes in
