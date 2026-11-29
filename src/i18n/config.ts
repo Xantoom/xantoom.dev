@@ -1,11 +1,12 @@
+import type { FlagCode } from "xantoom-design/flags";
 export const LOCALES = ["fr", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "fr";
 
-/** `flag` is a Circle Flags icon name (country code). */
+/** `flag` is a design system flag (xantoom-design/flags). */
 export const LOCALE_META: Record<
   Locale,
-  { label: string; htmlLang: string; ogLocale: string; flag: string }
+  { label: string; htmlLang: string; ogLocale: string; flag: FlagCode }
 > = {
   fr: { label: "Français", htmlLang: "fr", ogLocale: "fr_FR", flag: "fr" },
   en: { label: "English", htmlLang: "en", ogLocale: "en_US", flag: "gb" },

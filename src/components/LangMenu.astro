@@ -1,6 +1,7 @@
 ---
 import { homePath, LOCALE_META, LOCALES, type Locale } from "~/i18n/config";
 import { labelValue, useTranslations } from "~/i18n/ui";
+import Flag from "./Flag.astro";
 import Icon from "./Icon.astro";
 
 /**
@@ -29,7 +30,7 @@ const t = useTranslations(locale);
     aria-label={labelValue(t("lang.label"), LOCALE_META[locale].label, locale)}
     title={t("lang.label")}
   >
-    <Icon name={`flag:${LOCALE_META[locale].flag}`} size={20} class="flag" />
+    <Flag code={LOCALE_META[locale].flag} />
     <Icon name="chevron-down" size={14} class="chevron" />
   </button>
 
@@ -42,7 +43,7 @@ const t = useTranslations(locale);
         lang={l}
         aria-current={l === locale ? "page" : undefined}
       >
-        <Icon name={`flag:${LOCALE_META[l].flag}`} size={20} class="flag" />
+        <Flag code={LOCALE_META[l].flag} />
         <span>{LOCALE_META[l].label}</span>
       </a>
     ))}
@@ -84,10 +85,5 @@ const t = useTranslations(locale);
       inset: calc(var(--header-h) - 0.25rem) var(--gutter) auto auto;
       margin: 0;
     }
-  }
-
-  .lang :global(.flag) {
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--x-fg) 14%, transparent);
   }
 </style>

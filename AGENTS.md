@@ -151,7 +151,8 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
 - **Sizes:** use `rem`, not `px` (except 1–2px borders, shadows and media queries). The root
   font size grows slightly on large screens, and everything in `rem` scales with it.
 - **Icons:** `<Icon name="…" />` inlines icons at build time: Lucide names (`"arrow-right"`),
-  `"si:…"` for brands (Simple Icons), `"flag:…"` for flags (Circle Flags). Prefer an icon
+  `"si:…"` for brands (Simple Icons). Flags are the design system's: `<Flag code="fr" />`
+  (`xantoom-design/flags`, 3:2, always next to the language's name). Prefer an icon
   with a `label`/`title` over a short text label when the icon is clear. Never use emoji
   or Unicode symbols as icons.
 - **Copy:** plain, short and explanatory. No marketing tone, no slogans, no claims that

@@ -40,17 +40,6 @@
       margin-top: 0.6em;
     }
 
-    /* The section anchor (the design system's .x-anchor): the site's link icon, which copies the section's address. */
-    & .x-anchor {
-      display: inline-flex;
-      vertical-align: middle;
-
-      &[data-copied] {
-        opacity: 1;
-        color: var(--x-success);
-      }
-    }
-
     /* Links: accent colour + refined underline for WCAG AA distinguishability in both themes. */
     & a:not(.x-anchor) {
       color: var(--x-accent);
@@ -175,14 +164,7 @@
       text-align: center;
     }
 
-    /* Code blocks are the design system's .x-code; a block's file name sits over it. */
-    & .code-title {
-      margin-bottom: -0.75em;
-      font-family: var(--x-font-mono);
-      font-size: 0.8125rem;
-      color: var(--x-fg-muted);
-    }
-
+    /* Code blocks are the design system's .x-code. */
     & pre code {
       font-variant-ligatures: none;
     }
@@ -227,7 +209,8 @@
       & > .x-code {
         margin-inline: calc(var(--gutter) * -1);
 
-        & > pre {
+        & > pre,
+        & > .x-code-title {
           border-radius: 0;
         }
       }

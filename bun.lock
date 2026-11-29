@@ -10,13 +10,12 @@
         "@astrojs/sitemap": "3.7.6",
         "astro": "7.4.13",
         "sharp": "0.35.5",
-        "xantoom-design": "github:Xantoom/xantoom-design#v0.10.1",
+        "xantoom-design": "github:Xantoom/xantoom-design#v0.11.0",
       },
       "devDependencies": {
         "@astrojs/compiler-rs": "0.5.3",
         "@astrojs/ts-content-mapper": "0.2.0",
         "@fontsource/inter": "5.3.0",
-        "@iconify-json/circle-flags": "1.2.14",
         "@iconify-json/lucide": "1.2.157",
         "@iconify-json/simple-icons": "1.2.103",
         "@iconify/utils": "3.1.7",
@@ -189,8 +188,6 @@
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
     "@fontsource/inter": ["@fontsource/inter@5.3.0", "", {}, "sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g=="],
-
-    "@iconify-json/circle-flags": ["@iconify-json/circle-flags@1.2.14", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-svZ6j9ZaHc69eWdO5cY0wiaEo0A9kiiXM8diPx/0JkcBmKhW6Mt5e3OBOSkGBhOOwqV3q6q7DBbDGIwg6Nzz8g=="],
 
     "@iconify-json/lucide": ["@iconify-json/lucide@1.2.157", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-hFOoLrhzbDkDfWdLhrEWHTyUXUkBxV5jrY00XgtI6zDKrwh5jANu0BLXb6xfCS/FeQ6A/9XDvEk4aJovNbOslg=="],
 
@@ -896,7 +893,7 @@
 
     "ws": ["ws@8.21.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g=="],
 
-    "xantoom-design": ["xantoom-design@github:Xantoom/xantoom-design#a3e57db", { "peerDependencies": { "react": ">=19.2" }, "optionalPeers": ["react"], "bin": { "xantoom-design": "./scripts/cli.ts" } }, "Xantoom-xantoom-design-a3e57db", "sha512-5ncpK/F8mj+qjDjH0faLNEWPVFvVDaADJogO4AQl77v/nX9y7uwH0OkAj5kfn7QwFjhaDy59uk6IsPlC/93bmA=="],
+    "xantoom-design": ["xantoom-design@github:Xantoom/xantoom-design#be1af70", { "peerDependencies": { "react": ">=19.2" }, "optionalPeers": ["react"], "bin": { "xantoom-design": "./scripts/cli.ts" } }, "Xantoom-xantoom-design-be1af70", "sha512-Op6E0/MhJwJzho2Qb1MizcndcQJokgqBQiN9J0EbG3JjR7Wr3AzUqxxY4WWW0TTW5nrPAEPjV8z/chWFuo5WXA=="],
 
     "xml-naming": ["xml-naming@0.3.0", "", {}, "sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ=="],
 

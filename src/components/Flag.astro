@@ -1,0 +1,13 @@
+---
+import { type FlagCode, flag } from "xantoom-design/flags";
+
+/** A language's flag, the design system's drawing (3:2, decorative): always next to the language's name. */
+interface Props {
+  code: FlagCode;
+  class?: string;
+}
+
+const { code, class: className } = Astro.props;
+---
+
+<Fragment set:html={flag(code, { className })} />

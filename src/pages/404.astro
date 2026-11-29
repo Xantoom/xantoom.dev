@@ -1,4 +1,5 @@
 ---
+import Flag from "~/components/Flag.astro";
 import Icon from "~/components/Icon.astro";
 import { homePath, localePath } from "~/i18n/config";
 import { useTranslations } from "~/i18n/ui";
@@ -26,7 +27,7 @@ const en = useTranslations("en");
       <a href={localePath("fr", "blog")}>{fr("nav.blog")}</a>
       <a href={localePath("fr", "projects")}>{fr("nav.projects")}</a>
       <a href={homePath("en")} lang="en">
-        <Icon name="flag:gb" size={16} />
+        <Flag code="gb" />
         {en("404.home")}
       </a>
     </div>

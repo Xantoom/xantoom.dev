@@ -1,9 +1,9 @@
 /**
  * Progressive enhancements for article bodies ([data-prose]):
- * - Code blocks as the design system's .x-code (its copy button, wired by copies()), the file name over them
+ * - Code blocks as the design system's .x-code (its copy button, wired by copies()), the file name in its title bar
  * - Links that leave the site marked rel="external" (the design system's prose family ends them with an arrow)
  * - Responsive scrollable wrapper for Markdown tables
- * - Clickable section anchors on h2/h3 headings
+ * - Section anchors on h2/h3 headings that copy the section's address (copies())
  * - Native <dialog> lightbox for <Figure> images
  */
 import { copies } from "xantoom-design/extras.js";
@@ -30,18 +30,6 @@ export function initCodeCopy(): void {
   const linkCopiedLabel = prose.dataset.linkCopied ?? "Link copied";
   const closeLabel = prose.dataset.close ?? "Close";
 
-  const live = document.createElement("span");
-  live.className = "x-visually-hidden";
-  live.setAttribute("aria-live", "polite");
-  prose.append(live);
-
-  const announce = (message: string) => {
-    live.textContent = "";
-    requestAnimationFrame(() => {
-      live.textContent = message;
-    });
-  };
-
   // 1. Code blocks: the design system's .x-code, its copy button outside the scrolling <pre>.
   for (const pre of prose.querySelectorAll<HTMLPreElement>("pre")) {
     if (pre.parentElement?.classList.contains("x-code")) continue;
@@ -64,12 +52,11 @@ export function initCodeCopy(): void {
     const title = pre.dataset.title;
     if (title) {
       const label = document.createElement("p");
-      label.className = "code-title";
+      label.className = "x-code-title";
       label.textContent = title;
-      wrapper.before(label);
+      wrapper.prepend(label);
     }
   }
-  copies(prose);
 
   // External links: the arrow of .x-prose.
   for (const link of prose.querySelectorAll<HTMLAnchorElement>("a[href^='http']")) {
@@ -93,29 +80,12 @@ export function initCodeCopy(): void {
     anchor.href = `#${heading.id}`;
     anchor.setAttribute("aria-label", headingLinkLabel);
     anchor.title = headingLinkLabel;
-    anchor.innerHTML = svg(ICONS.link, 16);
-    anchor.addEventListener("click", async (event) => {
-      event.preventDefault();
-      const url = `${window.location.origin}${window.location.pathname}#${heading.id}`;
-      history.replaceState(null, "", `#${heading.id}`);
-      heading.scrollIntoView({ behavior: "auto" });
-      try {
-        await navigator.clipboard.writeText(url);
-        anchor.innerHTML = svg(ICONS.check, 16);
-        anchor.dataset.copied = "";
-        anchor.title = linkCopiedLabel;
-        announce(linkCopiedLabel);
-        setTimeout(() => {
-          anchor.innerHTML = svg(ICONS.link, 16);
-          delete anchor.dataset.copied;
-          anchor.title = headingLinkLabel;
-        }, 1600);
-      } catch {
-        /* hash still updated */
-      }
-    });
+    // copies() copies the section's address and shows the check meanwhile.
+    anchor.dataset.copied = linkCopiedLabel;
+    anchor.innerHTML = svg(ICONS.link, 16) + svg(ICONS.check, 16);
     heading.append(anchor);
   }
+  copies(prose);
 
   // 4. One design-system lightbox (x-dialog x-lightbox) for every <Figure>: its picture is the button that opens it.
   const zoomButtons = prose.querySelectorAll<HTMLButtonElement>("[data-figure-zoom]");
