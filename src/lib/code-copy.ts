@@ -1,10 +1,13 @@
 /**
  * Progressive enhancements for article bodies ([data-prose]):
- * - Code block header (filename / language) and fixed copy button outside the scroll container
+ * - Code blocks as the design system's .x-code (its copy button, wired by copies()), the file name over them
+ * - Links that leave the site marked rel="external" (the design system's prose family ends them with an arrow)
  * - Responsive scrollable wrapper for Markdown tables
  * - Clickable section anchors on h2/h3 headings
  * - Native <dialog> lightbox for <Figure> images
  */
+import { copies } from "xantoom-design/extras.js";
+
 const ICONS = {
   copy: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>',
   check:
@@ -39,54 +42,38 @@ export function initCodeCopy(): void {
     });
   };
 
-  // 1. Code blocks: wrap <pre> so the copy button stays pinned while code scrolls horizontally.
+  // 1. Code blocks: the design system's .x-code, its copy button outside the scrolling <pre>.
   for (const pre of prose.querySelectorAll<HTMLPreElement>("pre")) {
-    if (pre.parentElement?.classList.contains("code-block")) continue;
+    if (pre.parentElement?.classList.contains("x-code")) continue;
     const wrapper = document.createElement("div");
-    wrapper.className = "code-block";
+    wrapper.className = "x-code";
     pre.parentNode?.insertBefore(wrapper, pre);
     wrapper.append(pre);
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "code-copy";
-    const reset = () => {
-      button.innerHTML = svg(ICONS.copy, 15);
-      button.setAttribute("aria-label", copyLabel);
-      button.title = copyLabel;
-      delete button.dataset.done;
-    };
-    reset();
-
-    button.addEventListener("click", async () => {
-      const code = pre.querySelector("code")?.innerText ?? pre.innerText;
-      try {
-        await navigator.clipboard.writeText(code);
-        button.innerHTML = svg(ICONS.check, 15);
-        button.setAttribute("aria-label", copiedLabel);
-        button.title = copiedLabel;
-        button.dataset.done = "";
-        announce(copiedLabel);
-        setTimeout(reset, 1600);
-      } catch {
-        /* clipboard blocked: leave button as is */
-      }
-    });
+    button.className = "x-button x-code-copy";
+    button.dataset.variant = "ghost";
+    button.dataset.size = "sm";
+    button.dataset.icon = "";
+    button.dataset.copied = copiedLabel;
+    button.setAttribute("aria-label", copyLabel);
+    button.innerHTML = svg(ICONS.copy, 15) + svg(ICONS.check, 15);
+    wrapper.append(button);
 
     const title = pre.dataset.title;
-    const lang = pre.dataset.lang;
-    const headingText = title ?? lang;
-    if (headingText) {
-      const head = document.createElement("div");
-      head.className = "code-head";
-      const label = document.createElement("span");
+    if (title) {
+      const label = document.createElement("p");
       label.className = "code-title";
-      label.textContent = headingText;
-      head.append(label, button);
-      wrapper.prepend(head);
-    } else {
-      wrapper.append(button);
+      label.textContent = title;
+      wrapper.before(label);
     }
+  }
+  copies(prose);
+
+  // External links: the arrow of .x-prose.
+  for (const link of prose.querySelectorAll<HTMLAnchorElement>("a[href^='http']")) {
+    if (link.origin !== window.location.origin) link.relList.add("external");
   }
 
   // 2. Wrap plain Markdown tables in a horizontally scrollable container.
@@ -100,9 +87,9 @@ export function initCodeCopy(): void {
 
   // 3. Clickable section anchors on h2 and h3 headings.
   for (const heading of prose.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id]")) {
-    if (heading.querySelector(".heading-anchor")) continue;
+    if (heading.querySelector(".x-anchor")) continue;
     const anchor = document.createElement("a");
-    anchor.className = "heading-anchor";
+    anchor.className = "x-anchor";
     anchor.href = `#${heading.id}`;
     anchor.setAttribute("aria-label", headingLinkLabel);
     anchor.title = headingLinkLabel;
