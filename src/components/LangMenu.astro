@@ -2,11 +2,11 @@
 import { homePath, LOCALE_META, LOCALES, type Locale } from "~/i18n/config";
 import { labelValue, useTranslations } from "~/i18n/ui";
 import Flag from "./Flag.astro";
-import Icon from "./Icon.astro";
 
 /**
- * Language picker: a flag button that opens a small menu (native popover,
- * so Escape and clicking outside close it without any script).
+ * The design system's language menu: the language icon opens the languages, each
+ * with its flag and its own name, the current one checked (a native popover, so
+ * Escape and a click outside close it without any script).
  */
 interface Props {
   locale: Locale;
@@ -23,15 +23,25 @@ const t = useTranslations(locale);
     class="x-button trigger"
     data-variant="ghost"
     data-size="sm"
+    data-icon
     type="button"
     popovertarget="lang-menu"
     aria-controls="lang-menu"
-    aria-haspopup="true"
-    aria-label={labelValue(t("lang.label"), LOCALE_META[locale].label, locale)}
-    title={t("lang.label")}
+    aria-haspopup="menu"
+    aria-label={t("lang.label")}
+    title={labelValue(t("lang.label"), LOCALE_META[locale].label, locale)}
   >
-    <Flag code={LOCALE_META[locale].flag} />
-    <Icon name="chevron-down" size={14} class="chevron" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 5h11M7.5 2v3M11 5c-.7 4.3-3.3 7.6-7.5 9.8M4.6 8.7c1.4 2.4 3.6 4.3 6.4 5.5M12 22l5-11 5 11M13.8 18.5h6.4" />
+    </svg>
   </button>
 
   <nav id="lang-menu" class="x-menu menu" popover aria-label={t("lang.label")}>
@@ -54,22 +64,6 @@ const t = useTranslations(locale);
   /* The design system's ghost button and menu; only the anchoring and the flags are the site's. */
   .trigger {
     anchor-name: --lang-trigger;
-    gap: 0.25rem;
-    color: var(--x-fg-faint);
-
-    &:has(+ .menu:popover-open) {
-      color: var(--x-fg);
-    }
-
-    & :global(.chevron) {
-      @media (prefers-reduced-motion: no-preference) {
-        transition: rotate var(--x-duration-base) var(--x-ease-out);
-      }
-    }
-
-    &:has(+ .menu:popover-open) :global(.chevron) {
-      rotate: 180deg;
-    }
   }
 
   .menu {
