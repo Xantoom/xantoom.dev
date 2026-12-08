@@ -55,7 +55,6 @@ src/
   components/           UI components; components/mdx/ = components usable in articles
   styles/global.css     Site-specific tokens and base styles, on top of xantoom-design
   styles/prose.css      Article typography
-  assets/projects/      Project logos (SVG)
 public/                 Copied as is: icons, robots.txt, _headers (security headers)
 ```
 
@@ -106,8 +105,8 @@ Code blocks are highlighted by Shiki at build time, with light and dark themes.
 
 ### Projects
 
-`src/content/projects/<locale>/<slug>.md`, plus a logo in `src/assets/projects/<logo>.svg`
-(or `<logo>-light.svg` and `<logo>-dark.svg`). `order` sets the position in lists,
+`src/content/projects/<locale>/<slug>.md`. `logo` names the app's logo in `xantoom-design/brand/`
+(without `.svg`). `order` sets the position in lists,
 `colors` tints the project tile and its page.
 `platforms` takes keys from `src/lib/platforms.ts` (`web`, `windows`, `macos`, `linux`,
 `docker`), each shown with its icon. The latest GitHub release of `repo` is fetched at
