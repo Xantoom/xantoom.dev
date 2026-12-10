@@ -1,7 +1,7 @@
 name: CI
 
 # Every push and pull request is verified. Production is deployed only from main
-# (push, manual run or the daily rebuild), only after every check passed, and with
+# (push, manual run, new app release or the daily rebuild), only after every check passed, and with
 # the exact build that was verified.
 
 on:
@@ -9,7 +9,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # Daily rebuild so the release numbers shown on project pages stay current.
+  # Daily rebuild, a safety net: releases.yml rebuilds soon after each app release.
   schedule:
     - cron: "17 5 * * *"
 

@@ -1,0 +1,42 @@
+name: App releases
+
+# The site writes each app's latest version into its pages when it builds. This looks for a release
+# published since the last build and, when there is one, runs CI on main, which deploys.
+
+on:
+  workflow_dispatch:
+  # Off the round minutes, when GitHub delays scheduled runs the most.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: read
+  actions: write # starts CI
+
+concurrency:
+  group: releases
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Rebuild the site after a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          built=$(gh run list --workflow ci.yml --branch main --limit 1 --json createdAt --jq '.[0].createdAt')
+          echo "Last build: $built"
+          new=0
+          for repo in $(sed -n 's|^repo: https://github.com/||p' src/content/projects/fr/*.md); do
+            # Same source as src/lib/github.ts. A repository without a release answers 404.
+            release=$(gh api "repos/$repo/releases/latest" --jq '.published_at + " " + .tag_name' 2>/dev/null) || release=""
+            echo "$repo: ${release:-no release}"
+            # ISO dates in UTC sort as text.
+            if [[ -n "$release" && "${release%% *}" > "$built" ]]; then new=1; fi
+          done
+          if [ "$new" = 1 ]; then gh workflow run ci.yml --ref main; else echo "Up to date"; fi

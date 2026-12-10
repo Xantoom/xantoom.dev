@@ -110,8 +110,8 @@ Code blocks are highlighted by Shiki at build time, with light and dark themes.
 `colors` tints the project tile and its page.
 `platforms` takes keys from `src/lib/platforms.ts` (`web`, `windows`, `macos`, `linux`,
 `docker`), each shown with its icon. The latest GitHub release of `repo` is fetched at
-build time (`src/lib/github.ts`) and shown as the version; CI rebuilds daily to keep it
-current. A repository without releases simply shows no version.
+build time (`src/lib/github.ts`) and shown as the version. `.github/workflows/releases.yml`
+looks for new releases every 15 minutes and starts CI when there is one, so never write a version by hand. A repository without releases simply shows no version.
 
 ### Fixed pages
 
