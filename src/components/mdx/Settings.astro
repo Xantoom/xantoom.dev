@@ -67,7 +67,7 @@ const hasWhy = rows.some((row) => row.why);
 
   .caption {
     padding: 0.75rem 1rem;
-    font-weight: 650;
+    font-weight: var(--x-weight-bold);
     border-bottom: 1px solid var(--x-line);
   }
 
@@ -77,10 +77,10 @@ const hasWhy = rows.some((row) => row.why);
   }
 
   tbody th {
-    font-weight: 550;
+    font-weight: var(--x-weight-medium);
     text-transform: none;
     letter-spacing: 0;
-    font-size: 0.9375rem;
+    font-size: var(--x-text-sm);
     color: var(--x-fg);
     border-bottom-color: var(--x-line);
   }
@@ -92,8 +92,8 @@ const hasWhy = rows.some((row) => row.why);
 
   .value {
     font-family: var(--x-font-mono);
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-medium);
     white-space: nowrap;
   }
 
@@ -102,7 +102,7 @@ const hasWhy = rows.some((row) => row.why);
     border-radius: var(--x-radius-sm);
     background: var(--x-fill);
     color: var(--x-on-fill);
-    font-weight: 600;
+    font-weight: var(--x-weight-bold);
   }
 
   .why {
@@ -141,7 +141,7 @@ const hasWhy = rows.some((row) => row.why);
     .why {
       grid-column: 1 / -1;
       margin-top: 2px;
-      font-size: 0.875rem;
+      font-size: var(--x-text-sm);
     }
   }
 </style>

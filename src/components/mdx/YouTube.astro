@@ -86,7 +86,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}${sta
     place-items: center;
     background: var(--x-raised);
     overflow: hidden;
-    text-align: left;
+    text-align: start;
     transition: border-color var(--x-duration-fast) var(--x-ease-out);
 
     &::before {
@@ -114,7 +114,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}${sta
   }
 
   .title {
-    font-weight: 600;
+    font-weight: var(--x-weight-bold);
     color: var(--x-fg);
   }
 
@@ -127,8 +127,8 @@ const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}${sta
     border-radius: var(--x-radius-sm);
     border: 1px solid var(--x-line);
     background: var(--x-surface);
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: var(--x-text-xs);
+    font-weight: var(--x-weight-medium);
     color: var(--x-fg-muted);
   }
 
@@ -157,7 +157,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}${sta
     justify-content: center;
     gap: 0.25rem 0.75rem;
     margin-top: 0.6em;
-    font-size: 0.8125rem;
+    font-size: var(--x-text-xs);
     color: var(--x-fg-faint);
   }
 

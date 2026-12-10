@@ -64,7 +64,7 @@ const jsonLd = {
   alternates={alternates}
   jsonLd={jsonLd}
 >
-  <section class="container hero">
+  <section class="x-container hero">
     <nav class="orbit" aria-label={t("nav.projects")}>
       <div class="ring" aria-hidden="true"></div>
       <div class="me">
@@ -107,7 +107,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="container posts" aria-labelledby="posts-title">
+  <section class="x-container posts" aria-labelledby="posts-title">
     <div class="posts-head">
       <h2 id="posts-title">{t("home.latest")}</h2>
       {posts.length > 0 && <a href={localePath(locale, "blog")}>{t("home.allPosts")}</a>}
@@ -267,7 +267,7 @@ const jsonLd = {
 
     [data-side="left"] & {
       right: calc(100% + 0.875rem);
-      text-align: right;
+      text-align: end;
     }
   }
 
@@ -282,16 +282,14 @@ const jsonLd = {
   }
 
   .name {
-    font-family: var(--x-font-sans);
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: var(--x-text-md);
+    font-weight: var(--x-weight-bold);
     line-height: 1.25;
     color: var(--x-fg);
   }
 
   .meta {
-    font-size: 0.8125rem;
+    font-size: var(--x-text-xs);
     font-variant-numeric: tabular-nums;
     color: var(--x-fg-faint);
   }
@@ -307,7 +305,7 @@ const jsonLd = {
     & span {
       overflow: hidden;
       padding-top: 0.3125rem;
-      font-size: 0.8125rem;
+      font-size: var(--x-text-xs);
       line-height: 1.45;
       color: var(--x-fg-muted);
     }
@@ -328,17 +326,15 @@ const jsonLd = {
 
   h1 {
     max-width: 42rem;
-    font-family: var(--x-font-sans);
-    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-    font-weight: 400;
+    font-size: var(--x-text-md);
+    font-weight: var(--x-weight-regular);
     line-height: 1.6;
-    letter-spacing: -0.005em;
     text-align: center;
     text-wrap: pretty;
     color: var(--x-fg-muted);
 
     & strong {
-      font-weight: 650;
+      font-weight: var(--x-weight-bold);
       color: var(--x-fg);
     }
   }
@@ -347,8 +343,8 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 0.9375rem;
-    font-weight: 550;
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-medium);
     color: var(--x-accent);
     transition: color var(--x-duration-fast) var(--x-ease-out);
 
@@ -370,13 +366,12 @@ const jsonLd = {
     margin-bottom: 1.25rem;
 
     & h2 {
-      font-size: 1.375rem;
-      letter-spacing: -0.02em;
+      font-size: var(--x-text-xl);
     }
 
     & a {
-      font-size: 0.9375rem;
-      font-weight: 500;
+      font-size: var(--x-text-sm);
+      font-weight: var(--x-weight-medium);
       color: var(--x-fg-muted);
       transition: color var(--x-duration-fast) var(--x-ease-out);
 
@@ -392,7 +387,7 @@ const jsonLd = {
     color: var(--x-fg-muted);
 
     & a {
-      font-weight: 550;
+      font-weight: var(--x-weight-medium);
       color: var(--x-accent);
 
       &:hover {
@@ -453,7 +448,6 @@ const jsonLd = {
       animation: none;
 
       & a {
-        position: relative;
         display: grid;
         grid-template-columns: 3rem minmax(0, 1fr);
         align-items: center;
@@ -466,14 +460,6 @@ const jsonLd = {
         transition:
           border-color var(--x-duration-fast) var(--x-ease-out),
           background-color var(--x-duration-fast) var(--x-ease-out);
-
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0 auto 0 0;
-          width: 3px;
-          background: linear-gradient(180deg, var(--p-a), var(--p-b));
-        }
 
         &:hover {
           border-color: color-mix(in srgb, var(--p-a) 45%, var(--x-line-strong));
@@ -515,7 +501,7 @@ const jsonLd = {
       [data-side="right"] & {
         left: auto;
         right: auto;
-        text-align: left;
+        text-align: start;
       }
     }
 
@@ -544,7 +530,7 @@ const jsonLd = {
       align-items: center;
       justify-items: start;
       column-gap: calc(var(--legend-room) + 1rem);
-      padding-left: calc(var(--gutter) + var(--legend-room));
+      padding-inline-start: calc(var(--x-gutter) + var(--legend-room));
       padding-top: clamp(1.5rem, 3.5vw, 3rem);
     }
 
@@ -563,8 +549,8 @@ const jsonLd = {
 
     h1 {
       max-width: 34rem;
-      font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
-      text-align: left;
+      font-size: var(--x-text-md);
+      text-align: start;
     }
   }
 

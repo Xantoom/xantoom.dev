@@ -23,7 +23,7 @@ Always use Bun.
 | `bun run preview`    | Serve the production build locally                                               |
 | `bun run preview:cf` | Serve `dist/` with Wrangler as on Cloudflare, `_headers` applied (needs Node.js) |
 | `bun run fmt`        | Format with oxfmt (`.astro`, `.ts`, `.css`, `.md`, `.mdx`, `.json`)              |
-| `bun run lint`       | oxlint                                                                           |
+| `bun run lint`       | oxlint, then the design system's own lint                                        |
 | `bun run check`      | Type check, `.astro` included (tsrs + `@astrojs/ts-content-mapper`)              |
 | `bun run verify`     | Everything CI runs: format check, lint, types, build                             |
 | `bun run deploy`     | Manual build and `wrangler deploy` (normally CI deploys, see below)              |
@@ -132,9 +132,8 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
 
 - **Privacy:** no cookies, no third-party requests on page load except the cookieless
   Cloudflare Web Analytics beacon (production builds only, `BaseHead.astro`). Fonts are
-  self-hosted (Astro Fonts API): Inter for text, JetBrains Mono for code (SF Pro was dropped for its
-  licence). Anything embedded from another site loads only after a
-  user action (see `YouTube.astro`). The only browser storage is `localStorage.theme`.
+  self-hosted (Astro Fonts API): Geist for text, Geist Mono for code, as in every Xantoom app. Anything embedded from another site loads only after a
+  user action (see `YouTube.astro`). The only browser storage is `localStorage["x-theme"]`.
   If this ever changes, update the privacy pages in both languages.
 - **Security:** Astro generates a hash-based CSP (`security.csp` in `astro.config.mjs`).
   No inline `<script>` that is not processed by Astro, no `eval`, no external scripts.

@@ -21,9 +21,9 @@ const alternates = Object.fromEntries(LOCALES.map((l) => [l, localePath(l, "proj
   locale={locale}
   alternates={alternates}
 >
-  <div class="container">
+  <div class="x-container">
     <header class="head">
-      <h1>{t("projects.title")}</h1>
+      <h1 class="x-display">{t("projects.title")}</h1>
       <p class="lede">{t("projects.description")}</p>
     </header>
     <div class="grid">
@@ -40,12 +40,6 @@ const alternates = Object.fromEntries(LOCALES.map((l) => [l, localePath(l, "proj
     padding-bottom: 2rem;
   }
 
-  h1 {
-    font-size: clamp(2rem, 4.5vw, 3rem);
-    letter-spacing: -0.03em;
-    font-weight: 750;
-  }
-
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -56,6 +50,6 @@ const alternates = Object.fromEntries(LOCALES.map((l) => [l, localePath(l, "proj
     margin-top: 0.75rem;
     max-width: 52ch;
     color: var(--x-fg-muted);
-    font-size: 1.0625rem;
+    font-size: var(--x-text-md);
   }
 </style>

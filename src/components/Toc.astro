@@ -88,7 +88,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 <style>
   .toc {
     position: relative;
-    font-size: 0.875rem;
+    font-size: var(--x-text-sm);
   }
 
   summary {
@@ -96,8 +96,8 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     align-items: center;
     gap: 0.5rem;
     list-style: none;
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-bold);
     color: var(--x-fg-faint);
     padding-block: 0.25rem 0.75rem;
     pointer-events: none;
@@ -108,7 +108,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     & :global(.chevron) {
       display: none;
-      margin-left: auto;
+      margin-inline-start: auto;
       transition: transform var(--x-duration-fast) var(--x-ease-out);
     }
   }
@@ -150,8 +150,8 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     align-items: center;
     gap: 0.375rem;
     margin-top: 1rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-size: var(--x-text-xs);
+    font-weight: var(--x-weight-medium);
     color: var(--x-fg-faint);
     transition: color var(--x-duration-fast) var(--x-ease-out);
 

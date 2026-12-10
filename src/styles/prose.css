@@ -1,7 +1,7 @@
 /* Article body. Applied to the element that wraps rendered Markdown/MDX. */
 @layer prose {
   .prose {
-    font-size: 1.0625rem;
+    font-size: var(--x-text-md);
     line-height: 1.75;
     color: var(--x-fg);
     max-width: var(--measure);
@@ -18,19 +18,19 @@
     }
 
     & h2 {
-      font-size: 1.625rem;
+      font-size: var(--x-text-xl);
       margin-top: 2.4em;
       padding-top: 1.1em;
       border-top: 1px solid var(--x-line);
     }
 
     & h3 {
-      font-size: 1.25rem;
+      font-size: var(--x-text-md);
       margin-top: 2em;
     }
 
     & h4 {
-      font-size: 1.0625rem;
+      font-size: var(--x-text-sm);
       margin-top: 1.8em;
     }
 
@@ -43,7 +43,7 @@
     /* Links: accent colour + refined underline for WCAG AA distinguishability in both themes. */
     & a:not(.x-anchor) {
       color: var(--x-accent);
-      font-weight: 500;
+      font-weight: var(--x-weight-medium);
       text-decoration: underline;
       text-decoration-color: color-mix(in srgb, var(--x-accent) 45%, transparent);
       text-underline-offset: 0.22em;
@@ -60,12 +60,12 @@
     }
 
     & strong {
-      font-weight: 650;
+      font-weight: var(--x-weight-bold);
     }
 
     & ul,
     & ol {
-      padding-left: 1.4em;
+      padding-inline-start: 1.4em;
 
       & li + li {
         margin-top: 0.4em;
@@ -119,7 +119,7 @@
     & table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9375rem;
+      font-size: var(--x-text-sm);
       font-variant-numeric: tabular-nums;
     }
 
@@ -135,7 +135,7 @@
     & th,
     & td {
       padding: 0.65em 1em;
-      text-align: left;
+      text-align: start;
       border-bottom: 1px solid var(--x-line);
       vertical-align: top;
     }
@@ -146,9 +146,9 @@
     }
 
     & th {
-      font-weight: 600;
+      font-weight: var(--x-weight-bold);
       color: var(--x-fg-muted);
-      font-size: 0.875rem;
+      font-size: var(--x-text-sm);
       border-bottom-color: var(--x-line-strong);
     }
 
@@ -159,7 +159,7 @@
 
     & figure figcaption {
       margin-top: 0.7em;
-      font-size: 0.875rem;
+      font-size: var(--x-text-sm);
       color: var(--x-fg-faint);
       text-align: center;
     }
@@ -179,7 +179,7 @@
     max-width: 65ch;
     margin: var(--x-space-2) auto 0;
     color: var(--x-fg-muted);
-    font-size: 0.875rem;
+    font-size: var(--x-text-sm);
     text-align: center;
   }
 
@@ -199,15 +199,15 @@
 
   @media (max-width: 640px) {
     .prose {
-      font-size: 1rem;
+      font-size: var(--x-text-md);
 
       & h2 {
-        font-size: 1.4375rem;
+        font-size: var(--x-text-xl);
       }
 
       /* Only top-level code blocks bleed edge-to-edge; blocks inside callouts stay contained. */
       & > .x-code {
-        margin-inline: calc(var(--gutter) * -1);
+        margin-inline: calc(var(--x-gutter) * -1);
 
         & > pre,
         & > .x-code-title {

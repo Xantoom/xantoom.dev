@@ -12,7 +12,7 @@ Le site ne dépose pas de cookie, ne lit rien sur l'appareil à des fins de mesu
 
 ## Stockage local
 
-Le choix du thème (clair ou sombre) est enregistré dans le navigateur (`localStorage`, clé `theme`). Cette valeur reste sur l'appareil et n'est lue que pour afficher le thème choisi. Revenir sur « Système » la supprime. Ce stockage est strictement nécessaire à une fonction demandée par le visiteur et n'exige pas de consentement.
+Le choix du thème (clair ou sombre) est enregistré dans le navigateur (`localStorage`, clé `x-theme`). Cette valeur reste sur l'appareil et n'est lue que pour afficher le thème choisi. Revenir sur « Système » la supprime. Ce stockage est strictement nécessaire à une fonction demandée par le visiteur et n'exige pas de consentement.
 
 ## Hébergement et journaux techniques
 

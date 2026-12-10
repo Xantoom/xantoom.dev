@@ -18,11 +18,11 @@ let avatarUri: Promise<string>;
 function loadFonts() {
   fonts ??= Promise.all(
     [
-      ["@fontsource/inter/files/inter-latin-400-normal.woff", 400],
-      ["@fontsource/inter/files/inter-latin-600-normal.woff", 600],
-      ["@fontsource/inter/files/inter-latin-800-normal.woff", 800],
+      ["@fontsource/geist/files/geist-latin-400-normal.woff", 400],
+      ["@fontsource/geist/files/geist-latin-600-normal.woff", 600],
+      ["@fontsource/geist/files/geist-latin-800-normal.woff", 800],
     ].map(async ([file, weight]) => ({
-      name: "Inter",
+      name: "Geist",
       data: await readFile(require.resolve(file as string)),
       weight: weight as 400 | 600 | 800,
       style: "normal" as const,
@@ -70,7 +70,7 @@ export async function renderOgImage({
       flexDirection: "column",
       background: "#15161c",
       color: "#ededf2",
-      fontFamily: "Inter",
+      fontFamily: "Geist",
     },
     [
       h("div", {

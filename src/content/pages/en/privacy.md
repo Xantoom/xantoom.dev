@@ -12,7 +12,7 @@ The site sets no cookies, reads nothing from the device for measurement and show
 
 ## Local storage
 
-The theme choice (light or dark) is saved in the browser (`localStorage`, key `theme`). The value stays on the device and is only read to show the chosen theme. Switching back to "System" removes it. This storage is strictly necessary for a feature the visitor asked for and needs no consent.
+The theme choice (light or dark) is saved in the browser (`localStorage`, key `x-theme`). The value stays on the device and is only read to show the chosen theme. Switching back to "System" removes it. This storage is strictly necessary for a feature the visitor asked for and needs no consent.
 
 ## Hosting and technical logs
 

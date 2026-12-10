@@ -78,31 +78,28 @@ const jsonLd = {
   modifiedTime={post.data.updatedDate}
   jsonLd={jsonLd}
 >
-  <div class="container layout">
+  <div class="x-container layout">
     <header class="post-head">
       <a class="back" href={localePath(locale, "blog")}>
         <Icon name="arrow-left" size={16} />
         {t("post.back")}
       </a>
-      <h1>{post.data.title}</h1>
+      <h1 class="x-display">{post.data.title}</h1>
       <p class="lede">{post.data.description}</p>
       <ul class="meta">
         <li>
-          <a
-            class="tag tag-link"
-            href={`${localePath(locale, "blog")}?category=${post.data.category}`}
-          >
+          <a class="x-chip" href={`${localePath(locale, "blog")}?category=${post.data.category}`}>
             {categoryLabel(post.data.category, locale)}
           </a>
         </li>
-        <li title={t("post.published")}>
+        <li data-tip={t("post.published")}>
           <Icon name="calendar" size={15} />
           <time datetime={post.data.pubDate.toISOString()}>
             {formatDate(post.data.pubDate, locale)}
           </time>
         </li>
         {post.data.updatedDate && (
-          <li title={t("post.updated")}>
+          <li data-tip={t("post.updated")}>
             <Icon name="refresh-cw" size={15} />
             <span class="x-visually-hidden">{t("post.updated")}</span>
             <time datetime={post.data.updatedDate.toISOString()}>
@@ -110,7 +107,7 @@ const jsonLd = {
             </time>
           </li>
         )}
-        <li title={t("post.readingTime")}>
+        <li data-tip={t("post.readingTime")}>
           <Icon name="clock" size={15} />
           <span class="x-visually-hidden">
             {t("post.readingTime")}
@@ -153,10 +150,7 @@ const jsonLd = {
       {post.data.tags.length > 0 && (
         <div class="tags" aria-label={t("post.tags")}>
           {post.data.tags.map((tag) => (
-            <a
-              class="tag tag-link"
-              href={`${localePath(locale, "blog")}?q=${encodeURIComponent(tag)}`}
-            >
+            <a class="x-chip" href={`${localePath(locale, "blog")}?q=${encodeURIComponent(tag)}`}>
               #{tag}
             </a>
           ))}
@@ -225,8 +219,8 @@ const jsonLd = {
     align-items: center;
     gap: 0.375rem;
     margin-bottom: 1.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-medium);
     color: var(--x-fg-muted);
     text-decoration: none;
 
@@ -245,17 +239,10 @@ const jsonLd = {
     }
   }
 
-  h1 {
-    font-size: clamp(2rem, 4.6vw, 3.25rem);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-  }
-
   .lede {
     margin-top: 1.125rem;
     max-width: 62ch;
-    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    font-size: var(--x-text-md);
     color: var(--x-fg-muted);
   }
 
@@ -267,7 +254,7 @@ const jsonLd = {
     margin-top: 1.5rem;
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
+    font-size: var(--x-text-sm);
     color: var(--x-fg-faint);
 
     & li {
@@ -277,16 +264,12 @@ const jsonLd = {
     }
   }
 
-  .tag-link {
-    transition:
-      border-color var(--x-duration-fast) var(--x-ease-out),
-      color var(--x-duration-fast) var(--x-ease-out),
-      background-color var(--x-duration-fast) var(--x-ease-out);
+  /* A chip that is a link: its frame says so, without an underline. */
+  a.x-chip {
+    text-decoration: none;
 
     &:hover {
-      border-color: var(--x-accent);
-      color: var(--x-fg);
-      background: var(--x-surface);
+      border-color: var(--x-line-strong);
     }
   }
 
@@ -301,8 +284,8 @@ const jsonLd = {
     align-items: center;
     gap: 0.375rem;
     justify-self: start;
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-medium);
     color: var(--x-fg-muted);
     transition: color var(--x-duration-fast) var(--x-ease-out);
 
@@ -367,13 +350,13 @@ const jsonLd = {
 
     & .next {
       grid-column: 2;
-      text-align: right;
+      text-align: end;
       justify-items: end;
     }
   }
 
   .pager-title {
-    font-weight: 600;
+    font-weight: var(--x-weight-bold);
     line-height: 1.35;
   }
 

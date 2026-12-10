@@ -27,8 +27,8 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Inter",
-      cssVariable: "--font-inter",
+      name: "Geist",
+      cssVariable: "--font-geist",
       weights: ["100 900"],
       styles: ["normal"],
       subsets: ["latin", "latin-ext"],
@@ -36,9 +36,9 @@ export default defineConfig({
     },
     {
       provider: fontProviders.fontsource(),
-      name: "JetBrains Mono",
-      cssVariable: "--font-jetbrains",
-      weights: ["100 800"],
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      weights: ["100 900"],
       styles: ["normal"],
       subsets: ["latin", "latin-ext"],
       fallbacks: ["monospace"],

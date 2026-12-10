@@ -79,7 +79,7 @@ export function initCodeCopy(): void {
     anchor.className = "x-anchor";
     anchor.href = `#${heading.id}`;
     anchor.setAttribute("aria-label", headingLinkLabel);
-    anchor.title = headingLinkLabel;
+    anchor.dataset.tip = headingLinkLabel;
     // copies() copies the section's address and shows the check meanwhile.
     anchor.dataset.copied = linkCopiedLabel;
     anchor.innerHTML = svg(ICONS.link, 16) + svg(ICONS.check, 16);

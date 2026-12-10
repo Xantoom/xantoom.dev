@@ -49,7 +49,7 @@ const projects = await getProjects(locale);
     border-radius: var(--x-radius-md);
     background: color-mix(in srgb, var(--p-a) 7%, var(--x-surface));
     color: var(--x-fg);
-    font-weight: 400;
+    font-weight: var(--x-weight-regular);
     line-height: 1.45;
     text-decoration: none;
     transition:
@@ -84,13 +84,11 @@ const projects = await getProjects(locale);
   }
 
   .name {
-    font-family: var(--x-font-sans);
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-weight: var(--x-weight-bold);
   }
 
   .tagline {
-    font-size: 0.9375rem;
+    font-size: var(--x-text-sm);
     color: var(--x-fg-muted);
   }
 
