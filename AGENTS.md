@@ -110,10 +110,9 @@ Code blocks are highlighted by Shiki at build time, with light and dark themes.
 `colors` tints the project tile and its page.
 `platforms` takes keys from `src/lib/platforms.ts` (`web`, `windows`, `macos`, `linux`,
 `docker`), each shown with its icon. The latest GitHub release of `repo` is fetched at
-build time (`src/lib/github.ts`) and shown as the version, so never write a version by hand.
-When an app publishes a release, its `site.yml` workflow starts CI here (Vixion, Vixeeny: a
-`SITE_TOKEN` secret that can only start this repository's workflows); the daily build catches
-anything missed, hours late since GitHub delays scheduled runs.
+build time (`src/lib/github.ts`) and shown as the version, so never write a version in a file.
+Versions are updated by hand, on request: `gh workflow run ci.yml --ref main` builds and deploys
+the site with the latest ones (any push to main does too). No scheduled or automatic rebuild.
 A repository without releases simply shows no version.
 
 ### Fixed pages

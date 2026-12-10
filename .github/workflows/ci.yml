@@ -1,18 +1,14 @@
 name: CI
 
 # Every push and pull request is verified. Production is deployed only from main
-# (push, manual run, new app release or the daily rebuild), only after every check passed, and with
-# the exact build that was verified.
+# (push or manual run), only after every check passed, and with the exact build that was verified.
 
 on:
   push:
     branches: [main]
   pull_request:
-  # Started by each app's site.yml when it publishes a release.
+  # Run by hand to show the apps' latest versions.
   workflow_dispatch:
-  # Daily rebuild, a safety net. GitHub starts it hours late.
-  schedule:
-    - cron: "17 5 * * *"
 
 permissions:
   contents: read
