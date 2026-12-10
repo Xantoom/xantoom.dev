@@ -8,8 +8,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Started by each app's site.yml when it publishes a release.
   workflow_dispatch:
-  # Daily rebuild, a safety net: releases.yml rebuilds soon after each app release.
+  # Daily rebuild, a safety net. GitHub starts it hours late.
   schedule:
     - cron: "17 5 * * *"
 
