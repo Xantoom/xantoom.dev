@@ -33,7 +33,7 @@ const projects = defineCollection({
       name: z.string(),
       tagline: z.string(),
       description: z.string().max(200),
-      status: z.enum(["stable", "beta", "wip"]),
+      status: z.enum(["stable", "rc", "beta", "wip"]),
       order: z.number().int(),
       /** The brand logo in xantoom-design/brand/ (its name, without .svg). */
       logo: z.string(),
@@ -43,6 +43,8 @@ const projects = defineCollection({
       screenshot: image().optional(),
       screenshotAlt: z.string().optional(),
       url: z.url().optional(),
+      /** Where to install an app that is set up rather than downloaded (a server's guide): the primary button. */
+      install: z.url().optional(),
       repo: z.url(),
       license: z.string(),
       platforms: z.array(z.enum(PLATFORM_KEYS)).min(1),

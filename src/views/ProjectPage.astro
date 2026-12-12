@@ -25,7 +25,7 @@ const t = useTranslations(locale);
 const { Content } = await render(project);
 const data = project.data;
 const release = await latestRelease(data.repo);
-const hasPrimaryAction = Boolean(data.url || release);
+const hasPrimaryAction = Boolean(data.url || data.install || release);
 
 const translations = await getCollection("projects", (p) => entrySlug(p) === slug);
 const alternates = Object.fromEntries(translations.map((p) => [entryLocale(p), projectUrl(p)]));
@@ -80,7 +80,13 @@ const jsonLd = {
               <Icon name="arrow-up-right" size={16} />
             </a>
           )}
-          {!data.url && release && (
+          {!data.url && data.install && (
+            <a class="x-button" data-variant="primary" href={data.install} rel="noopener">
+              <Icon name="download" size={16} />
+              {t("project.install")}
+            </a>
+          )}
+          {!data.url && !data.install && release && (
             <a class="x-button" data-variant="primary" href={release.url} rel="noopener">
               <Icon name="download" size={16} />
               {t("project.download")}

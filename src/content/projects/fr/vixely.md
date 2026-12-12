@@ -1,6 +1,6 @@
 ---
 name: Vixely
-tagline: Éditeur de vidéos, d'images, de GIF, d'audio et de sous-titres qui fonctionne dans le navigateur.
+tagline: Vidéos, images, GIF, audio et sous-titres, édités dans le navigateur. Rien n'est envoyé.
 description: Éditeur de vidéos, d'images, de GIF, d'audio et de sous-titres entièrement local, dans le navigateur. Aucun envoi de fichier, aucun compte, utilisable hors ligne.
 status: stable
 order: 1
@@ -26,22 +26,24 @@ stack:
   ]
 features:
   - title: "Vidéo"
-    text: "Découpe, recadrage, redimensionnement, vitesse, couleurs, calques, pistes audio et sous-titres."
+    text: "Découpe, recadre, redimensionne, change la vitesse et les couleurs, ajoute des calques, des pistes audio et des sous-titres."
   - title: "Image"
-    text: "Recadrage, redimensionnement, couleurs, calques, conversion de format."
+    text: "Recadre, redimensionne, retouche les couleurs, ajoute des calques et change de format."
   - title: "GIF"
-    text: "Découpe, recadrage, édition image par image, réduction du poids, export APNG ou WebP animé."
+    text: "Découpe, recadre, retouche image par image, allège le fichier, exporte en APNG ou en WebP animé."
   - title: "Audio"
-    text: "Découpe, volume, normalisation du niveau sonore, réduction du bruit."
+    text: "Découpe, règle le volume, égalise le niveau sonore et réduit le bruit."
   - title: "Sous-titres"
-    text: "Lignes, minutage, styles, traduction côte à côte, intégration dans la vidéo avec leurs polices."
+    text: "Édite les lignes, le minutage et les styles, traduit côte à côte, intègre les sous-titres à la vidéo avec leurs polices."
   - title: "Préréglages d'export"
-    text: "Discord, WhatsApp, TikTok, Instagram, YouTube, X, Bluesky, Twitch et d'autres, sous leurs limites de poids."
-  - title: "Traitement local"
-    text: "Les fichiers restent sur l'appareil. Le site fonctionne hors ligne une fois chargé et s'installe comme une application."
+    text: "Exporte pour Discord, WhatsApp, TikTok, Instagram, YouTube, X, Bluesky, Twitch et d'autres, sous leur limite de poids."
+  - title: "Sur l'appareil"
+    text: "Les fichiers ne quittent jamais l'appareil. Le site marche hors ligne une fois chargé et s'installe comme une application."
 ---
 
-Les fichiers sont lus et écrits avec **Mediabunny**, le décodage et l'encodage passent par **WebCodecs**, accéléré par le matériel, et l'aperçu par **WebGL2**. Les traitements des GIF, des images, de l'audio et des sous-titres sont des modules Rust compilés en WebAssembly. Ni FFmpeg ni serveur : l'application est un site statique.
+Vixely est gratuit, sans compte et sans publicité : on ouvre le site, on dépose un fichier, on l'édite. Tout se passe dans le navigateur, qui doit être récent.
+
+Les fichiers sont lus et écrits avec **Mediabunny**, décodés et encodés par **WebCodecs**, accéléré par le matériel, et affichés avec **WebGL2**. Les GIF, les images, l'audio et les sous-titres sont traités par des modules Rust compilés en WebAssembly. Ni FFmpeg ni serveur : l'application est un site statique.
 
 ## Formats
 
@@ -53,4 +55,4 @@ Les fichiers sont lus et écrits avec **Mediabunny**, le décodage et l'encodage
 | Audio       | MP3, WAV, FLAC, Ogg, Opus, M4A, AAC, MKA             |
 | Sous-titres | SRT, VTT, ASS, SSA, SUP                              |
 
-AVI, FLV, WMV, MPEG et OGV ne sont pas pris en charge : ni Mediabunny ni WebCodecs ne savent les lire.
+AVI, FLV, WMV, MPEG et OGV ne s'ouvrent pas : ni Mediabunny ni WebCodecs ne savent les lire.

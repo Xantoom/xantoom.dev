@@ -1,6 +1,6 @@
 ---
 name: Vixely
-tagline: Video, image, GIF, audio and subtitle editor that runs in the browser.
+tagline: Edit video, images, GIFs, audio and subtitles in your browser. Nothing is uploaded.
 description: A video, image, GIF, audio and subtitle editor that runs fully locally in the browser. No uploads, no account, works offline.
 status: stable
 order: 1
@@ -26,22 +26,24 @@ stack:
   ]
 features:
   - title: "Video"
-    text: "Trim, crop, resize, speed, colour, layers, audio and subtitle tracks."
+    text: "Trim, crop, resize, change speed and colour, add layers, audio tracks and subtitles."
   - title: "Image"
-    text: "Crop, resize, colour, layers, format conversion."
+    text: "Crop, resize, adjust colour, add layers and convert formats."
   - title: "GIF"
-    text: "Trim, crop, frame-by-frame editing, size reduction, APNG or animated WebP export."
+    text: "Trim, crop, edit frame by frame, shrink the file, export as APNG or animated WebP."
   - title: "Audio"
-    text: "Trim, volume, loudness normalisation, noise reduction."
+    text: "Trim, set the volume, even out loudness and reduce noise."
   - title: "Subtitles"
-    text: "Lines, timing, styles, side-by-side translation, muxing into the video with their fonts."
+    text: "Edit lines, timing and styles, translate side by side, mux the subtitles into the video with their fonts."
   - title: "Export presets"
-    text: "Discord, WhatsApp, TikTok, Instagram, YouTube, X, Bluesky, Twitch and more, kept under their size limits."
-  - title: "Local processing"
-    text: "Files stay on the device. The site works offline once loaded and can be installed as an app."
+    text: "Export for Discord, WhatsApp, TikTok, Instagram, YouTube, X, Bluesky, Twitch and more, under their size limits."
+  - title: "On your device"
+    text: "Files never leave the device. The site works offline once loaded and installs as an app."
 ---
 
-Files are read and written with **Mediabunny**, decoding and encoding go through hardware-accelerated **WebCodecs**, and the preview through **WebGL2**. GIF, image, audio and subtitle processing are Rust modules compiled to WebAssembly. No FFmpeg and no server: the app is a static site.
+Vixely is free, with no account and no ads: open the site, drop a file, edit it. Everything happens in the browser, which needs to be a recent one.
+
+Files are read and written with **Mediabunny**, decoded and encoded by hardware-accelerated **WebCodecs**, and shown with **WebGL2**. GIFs, images, audio and subtitles are processed by Rust modules compiled to WebAssembly. No FFmpeg and no server: the app is a static site.
 
 ## Formats
 
@@ -53,4 +55,4 @@ Files are read and written with **Mediabunny**, decoding and encoding go through
 | Audio     | MP3, WAV, FLAC, Ogg, Opus, M4A, AAC, MKA             |
 | Subtitles | SRT, VTT, ASS, SSA, SUP                              |
 
-AVI, FLV, WMV, MPEG and OGV are not supported: neither Mediabunny nor WebCodecs can read them.
+AVI, FLV, WMV, MPEG and OGV do not open: neither Mediabunny nor WebCodecs can read them.

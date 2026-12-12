@@ -2,39 +2,41 @@
 name: Vixeeny
 tagline: Captures d'écran et enregistrement vidéo pour Windows.
 description: Application native de capture d'écran et d'enregistrement vidéo pour Windows 10 et 11, écrite en Rust. En version candidate avant la 1.0.
-status: beta
+status: rc
 order: 3
 logo: vixeeny
-colors: ["#5b5f6b", "#8a8e99"]
+colors: ["#7287fd", "#b7bdf8"]
 repo: https://github.com/Xantoom/Vixeeny
-license: GPL-3.0
+license: GPL-3.0 ou ultérieure
 platforms: [windows]
-stack: [Rust, Slint, FFmpeg]
+stack: [Rust, Direct2D, FFmpeg]
 features:
   - title: "Capture"
-    text: "Zone, fenêtre, écran, tous les écrans ou page entière avec défilement."
+    text: "Capture une zone, une fenêtre, un écran, tous les écrans ou une page entière en la faisant défiler."
   - title: "Formats d'image"
-    text: "PNG, JPEG, WebP, AVIF et JPEG XL, avec le HDR conservé ou converti en SDR."
+    text: "Enregistre en PNG, JPEG, WebP, AVIF ou JPEG XL, en gardant le HDR ou en le convertissant en SDR."
   - title: "Éditeur"
-    text: "Flèches, formes, texte, surligneur, étapes numérotées, flou et pixellisation."
+    text: "Ajoute flèches, formes, texte, surlignage et étapes numérotées, floute ou pixellise."
   - title: "Reconnaissance de texte"
-    text: "Le texte d'une zone est copié dans le presse-papiers, sans passer par l'éditeur."
+    text: "Copie le texte d'une zone dans le presse-papiers, sans passer par l'éditeur."
   - title: "Vidéo"
-    text: "H.264, HEVC ou AV1, encodés par NVIDIA NVENC, AMD AMF, Intel QuickSync ou le processeur."
+    text: "Enregistre en H.264, HEVC ou AV1, encodé par NVIDIA NVENC, AMD AMF, Intel QuickSync ou le processeur."
   - title: "Audio"
-    text: "Son du jeu, micro et programmes choisis sur des pistes séparées."
+    text: "Met le son du jeu, le micro et les programmes choisis sur des pistes séparées."
   - title: "Replay"
-    text: "Les dernières minutes sont gardées en mémoire, enregistrées avec un raccourci et découpées avant l'enregistrement."
+    text: "Garde les dernières minutes en mémoire, les enregistre d'un raccourci et permet de les découper avant."
   - title: "Jeux"
-    text: "Un dossier par jeu. Fonctionne aussi dans les jeux lancés en administrateur."
+    text: "Range les captures dans un dossier par jeu. Fonctionne aussi dans les jeux lancés en administrateur, avec l'installation pour tous les comptes."
   - title: "Mises à jour"
-    text: "En arrière-plan, signature vérifiée, retour à la version précédente si la nouvelle échoue."
+    text: "Se met à jour en arrière-plan, vérifie la signature et revient à la version précédente si la nouvelle échoue."
 ---
 
-Vixeeny reste dans la zone de notification et attend un raccourci : rien ne s'affiche à l'écran avant. Le programme résident est séparé du reste et n'utilise pas le processeur au repos ; l'application elle-même ne démarre que pour une action et se ferme ensuite.
+Vixeeny reste dans la zone de notification et attend un raccourci : rien ne s'affiche avant. Le programme résident est séparé du reste : au repos, il ne prend pas de processeur et environ 55 Mo de mémoire. L'application elle-même ne démarre que pour une action et se ferme ensuite.
 
-L'interface est écrite avec **Slint**, la vidéo est encodée avec **FFmpeg** et la reconnaissance de texte utilise celle de Windows, sur l'ordinateur. La seule connexion réseau est la vérification des mises à jour sur GitHub.
+L'interface est native, dessinée avec **Direct2D**. La vidéo est encodée avec **FFmpeg**, et la reconnaissance de texte est celle de Windows, sur l'ordinateur. La seule connexion réseau est la vérification des mises à jour sur GitHub.
 
-L'installeur et le `.zip` portable sont sur la page des versions GitHub, pour Windows 10 et 11 en 64 bits. Ils ne sont pas signés avec un certificat payant : SmartScreen peut afficher un avertissement au premier lancement (« Informations complémentaires » puis « Exécuter quand même »). Les limites connues sont décrites dans le dépôt.
+L'installeur et le `.zip` portable sont sur la page des versions GitHub, pour Windows 10 et 11 en 64 bits. L'installeur propose deux choix : pour tous les comptes du PC (par défaut, nécessaire pour les jeux lancés en administrateur) ou pour un seul compte.
 
-L'interface est disponible en français et en anglais.
+Ils ne sont pas signés avec un certificat payant. SmartScreen peut afficher un avertissement au premier lancement : « Informations complémentaires », puis « Exécuter quand même ». Smart App Control, activé d'office sur certains Windows 11 neufs, peut bloquer l'installeur sans proposer de choix : les limites connues, celle-ci comprise, sont décrites dans le dépôt.
+
+L'interface est en français et en anglais.
