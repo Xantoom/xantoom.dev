@@ -5,14 +5,17 @@ import Header from "~/components/Header.astro";
 import { LOCALE_META } from "~/i18n/config";
 import { useTranslations } from "~/i18n/ui";
 
-type Props = SeoProps;
+type Props = SeoProps & {
+  /** The app whose theme colours the whole page (xantoom-design's data-x-theme), on its own page. */
+  theme?: string;
+};
 
 const props = Astro.props;
 const t = useTranslations(props.locale);
 ---
 
 <!doctype html>
-<html lang={LOCALE_META[props.locale].htmlLang}>
+<html lang={LOCALE_META[props.locale].htmlLang} data-x-theme={props.theme}>
   <head>
     <BaseHead {...props} />
     <slot name="head" />
