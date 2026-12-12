@@ -1,7 +1,7 @@
 /* Article body. Applied to the element that wraps rendered Markdown/MDX. */
 @layer prose {
+  /* Its size is the design system's long reading (x-prose: --x-text-lg, 18 px). */
   .prose {
-    font-size: var(--x-text-md);
     line-height: 1.75;
     color: var(--x-fg);
     max-width: var(--measure);
@@ -25,12 +25,12 @@
     }
 
     & h3 {
-      font-size: var(--x-text-md);
+      font-size: var(--x-text-lg);
       margin-top: 2em;
     }
 
     & h4 {
-      font-size: var(--x-text-sm);
+      font-size: var(--x-text-md);
       margin-top: 1.8em;
     }
 
