@@ -26,6 +26,15 @@ const t = useTranslations(props.locale);
       <slot />
     </main>
     <Footer locale={props.locale} />
+    {/* Articles are the long pages: the design system's way back up, shown once two screens are read. */}
+    {props.type === "article" && (
+      <a
+        class="x-to-top"
+        href="#"
+        aria-label={t("post.backToTop")}
+        data-tip={t("post.backToTop")}
+      />
+    )}
   </body>
 </html>
 

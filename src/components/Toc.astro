@@ -34,10 +34,6 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <div class="progress" aria-hidden="true">
       <span />
     </div>
-    <a class="top-link" href="#main">
-      <Icon name="arrow-up" size={14} />
-      {t("post.backToTop")}
-    </a>
   </div>
 )}
 
@@ -174,21 +170,6 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     }
   }
 
-  .top-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-top: 1rem;
-    font-size: var(--x-text-xs);
-    font-weight: var(--x-weight-medium);
-    color: var(--x-fg-faint);
-    transition: color var(--x-duration-fast) var(--x-ease-out);
-
-    &:hover {
-      color: var(--x-fg);
-    }
-  }
-
   @media (max-width: 1099px) {
     .toc {
       border: 1px solid var(--x-line);
@@ -214,8 +195,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
       }
     }
 
-    .progress,
-    .top-link {
+    .progress {
       display: none;
     }
   }
