@@ -87,11 +87,11 @@ export function initCodeCopy(): void {
   }
   copies(prose);
 
-  // 4. One design-system lightbox (x-dialog x-lightbox) for every <Figure>: its picture is the button that opens it.
+  // 4. One lightbox (a design-system x-dialog, sized in prose.css) for every <Figure>: its picture is the button that opens it.
   const zoomButtons = prose.querySelectorAll<HTMLButtonElement>("[data-figure-zoom]");
   if (zoomButtons.length > 0) {
     const dialog = document.createElement("dialog");
-    dialog.className = "x-dialog x-lightbox";
+    dialog.className = "x-dialog lightbox";
     dialog.setAttribute("closedby", "any");
     const fullImg = document.createElement("img");
     const caption = document.createElement("p");

@@ -22,8 +22,8 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <span id="toc-title">{t("post.toc")}</span>
         <Icon name="chevron-down" size={16} class="chevron" />
       </summary>
-      {/* The design system's contents: `contents()` marks the section being read. */}
-      <nav class="x-toc" aria-labelledby="toc-title">
+      {/* markContents() marks the section being read. */}
+      <nav class="contents" aria-labelledby="toc-title">
         {items.map((heading) => (
           <a href={`#${heading.slug}`} data-level={heading.depth === 3 ? "2" : undefined}>
             {heading.text}
@@ -42,11 +42,12 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 )}
 
 <script>
-  import { contents } from "xantoom-design/extras.js";
+  import { markContents } from "~/lib/contents";
 
   const toc = document.querySelector<HTMLElement>("[data-toc]");
   if (toc) {
-    contents(toc);
+    const nav = toc.querySelector<HTMLElement>("nav");
+    if (nav) markContents(nav);
 
     // In a sidebar taller than the window, the current link stays in view.
     const side = toc.closest<HTMLElement>(".side");
@@ -89,6 +90,34 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
   .toc {
     position: relative;
     font-size: var(--x-text-sm);
+  }
+
+  /* The section being read stands out by its text alone: full strength and weight, no rail or stripe. */
+  .contents {
+    display: grid;
+    align-content: start;
+    gap: var(--x-space-1);
+    font-size: var(--x-text-sm);
+
+    & > a {
+      padding-block: var(--x-space-1);
+      color: var(--x-fg-faint);
+      text-decoration: none;
+      transition: color var(--x-duration-fast) var(--x-ease-out);
+
+      &:hover {
+        color: var(--x-fg);
+      }
+
+      &[data-level="2"] {
+        padding-inline-start: var(--x-space-4);
+      }
+
+      &[aria-current="true"] {
+        color: var(--x-fg);
+        font-weight: var(--x-weight-medium);
+      }
+    }
   }
 
   summary {

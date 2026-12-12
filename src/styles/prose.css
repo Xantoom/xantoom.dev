@@ -170,8 +170,23 @@
     }
   }
 
+  /* A picture opened large (src/lib/code-copy.ts), as wide as the window allows. */
+  .lightbox {
+    --_width: 90rem;
+    padding: var(--x-space-3);
+
+    & > img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      max-block-size: calc(100dvh - 6rem);
+      object-fit: contain;
+      border-radius: var(--x-radius-md);
+    }
+  }
+
   /* The lightbox's caption, under the picture, which leaves it room so the box never scrolls. */
-  .x-lightbox:has(> .lightbox-caption:not([hidden])) > img {
+  .lightbox:has(> .lightbox-caption:not([hidden])) > img {
     max-block-size: calc(100dvh - 9rem);
   }
 
