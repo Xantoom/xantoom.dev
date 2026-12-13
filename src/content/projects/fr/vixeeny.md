@@ -31,7 +31,7 @@ features:
     text: "Se met à jour en arrière-plan, vérifie la signature et revient à la version précédente si la nouvelle échoue."
 ---
 
-Vixeeny reste dans la zone de notification et attend un raccourci : rien ne s'affiche avant. Le programme résident est séparé du reste : au repos, il ne prend pas de processeur et environ 55 Mo de mémoire. L'application elle-même ne démarre que pour une action et se ferme ensuite.
+Vixeeny reste dans la zone de notification et attend un raccourci : rien ne s'affiche avant. Le programme résident est séparé du reste : au repos, il ne prend pas de processeur et environ 55 Mo de mémoire. L'application elle-même ne démarre que pour une action et se ferme ensuite.
 
 L'interface est native, dessinée avec **Direct2D**. La vidéo est encodée avec **FFmpeg**, et la reconnaissance de texte est celle de Windows, sur l'ordinateur. La seule connexion réseau est la vérification des mises à jour sur GitHub.
 

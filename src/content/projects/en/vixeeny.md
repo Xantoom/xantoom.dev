@@ -31,7 +31,7 @@ features:
     text: "Updates in the background, checks the signature and rolls back if the new version fails."
 ---
 
-Vixeeny sits in the notification area and waits for a shortcut: nothing shows until then. The resident program is separate from the rest: at rest it takes no processor time and about 55 MB of memory. The app itself only starts for an action and closes afterwards.
+Vixeeny sits in the notification area and waits for a shortcut: nothing shows until then. The resident program is separate from the rest: at rest it takes no processor time and about 55 MB of memory. The app itself only starts for an action and closes afterwards.
 
 The interface is native, drawn with **Direct2D**. Video is encoded with **FFmpeg**, and text recognition is the one built into Windows, on the computer. The only network connection is the update check on GitHub.
 

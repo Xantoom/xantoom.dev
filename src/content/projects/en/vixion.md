@@ -38,14 +38,14 @@ features:
   - title: "Downloads"
     text: "Downloads the video, the chat as JSON, or the chat as ASS subtitles."
   - title: "Disk space"
-    text: "Deletes recordings after 14 days by default, except the ones you keep, and the oldest first when space runs low. Statistics show what each streamer takes."
+    text: "Deletes recordings after 14 days by default, except the ones you keep, and the oldest first when space runs low. Statistics show what each streamer takes."
   - title: "Several people"
     text: "Administrators, users and custom roles, with permissions per role and per person."
   - title: "Lightweight"
     text: "One binary of a few megabytes, almost no memory at rest. Logs, alerts and webhooks (Discord, ntfy or JSON) when something needs your attention."
 ---
 
-Vixion runs as a single Docker container, on a Linux PC, a NAS or a server, on x86-64 or arm64. It needs a Twitch account's token. Search for a channel, add it, and it is recorded every time it goes live, right away if it already is. The install guide is in the repository.
+Vixion runs as a single Docker container, on a Linux PC, a NAS or a server, on x86‑64 or arm64. It needs a Twitch account's token. Search for a channel, add it, and it is recorded every time it goes live, right away if it already is. The install guide is in the repository.
 
 The server is written in Rust. The player reads recordings with **Mediabunny**: video is decoded by **WebCodecs** and drawn on a canvas, with the browser's `<video>` element as a fallback when WebCodecs is missing.
 

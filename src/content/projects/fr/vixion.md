@@ -38,14 +38,14 @@ features:
   - title: "Téléchargements"
     text: "Télécharge la vidéo, le chat en JSON ou le chat en sous-titres ASS."
   - title: "Espace disque"
-    text: "Supprime les enregistrements après 14 jours par défaut, sauf ceux qu'on garde, et les plus anciens d'abord quand la place manque. Les statistiques montrent ce que prend chaque streamer."
+    text: "Supprime les enregistrements après 14 jours par défaut, sauf ceux qu'on garde, et les plus anciens d'abord quand la place manque. Les statistiques montrent ce que prend chaque streamer."
   - title: "Plusieurs personnes"
     text: "Administrateurs, utilisateurs et rôles personnalisés, avec des permissions par rôle et par personne."
   - title: "Léger"
     text: "Un seul binaire de quelques Mo, presque rien en mémoire au repos. Journaux, alertes et webhooks (Discord, ntfy ou JSON) quand quelque chose demande de l'attention."
 ---
 
-Vixion tourne dans un seul conteneur Docker, sur un PC Linux, un NAS ou un serveur, en x86-64 comme en arm64. Il lui faut le jeton d'un compte Twitch. On cherche une chaîne, on l'ajoute, et elle est enregistrée à chacun de ses lives, tout de suite si elle est déjà en direct. Le guide d'installation est dans le dépôt.
+Vixion tourne dans un seul conteneur Docker, sur un PC Linux, un NAS ou un serveur, en x86‑64 comme en arm64. Il lui faut le jeton d'un compte Twitch. On cherche une chaîne, on l'ajoute, et elle est enregistrée à chacun de ses lives, tout de suite si elle est déjà en direct. Le guide d'installation est dans le dépôt.
 
 Le serveur est écrit en Rust. Le lecteur lit les enregistrements avec **Mediabunny** : la vidéo est décodée par **WebCodecs** et dessinée dans un canvas, avec la balise `<video>` du navigateur en secours quand WebCodecs manque.
 
