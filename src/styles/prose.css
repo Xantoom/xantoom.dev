@@ -119,7 +119,7 @@
     & table {
       width: 100%;
       border-collapse: collapse;
-      font-size: var(--x-text-sm);
+      font-size: var(--x-text-md);
       font-variant-numeric: tabular-nums;
     }
 
@@ -148,7 +148,7 @@
     & th {
       font-weight: var(--x-weight-bold);
       color: var(--x-fg-muted);
-      font-size: var(--x-text-sm);
+      font-size: var(--x-text-md);
       border-bottom-color: var(--x-line-strong);
     }
 

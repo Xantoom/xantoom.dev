@@ -134,7 +134,7 @@
 
   /* Small secondary label: sentence case, same family as the text around it. */
   .label {
-    font-size: var(--x-text-xs);
+    font-size: var(--x-text-sm);
     font-weight: var(--x-weight-medium);
     color: var(--x-fg-faint);
   }
