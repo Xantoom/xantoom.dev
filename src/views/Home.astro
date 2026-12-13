@@ -110,7 +110,11 @@ const jsonLd = {
   <section class="x-container posts" aria-labelledby="posts-title">
     <div class="posts-head">
       <h2 id="posts-title">{t("home.latest")}</h2>
-      {posts.length > 0 && <a href={localePath(locale, "blog")}>{t("home.allPosts")}</a>}
+      {posts.length > 0 && (
+        <a class="tap" href={localePath(locale, "blog")}>
+          {t("home.allPosts")}
+        </a>
+      )}
     </div>
     {posts.length > 0 ? (
       <PostList posts={posts} locale={locale} headingLevel={3} />

@@ -94,6 +94,7 @@ export function initCodeCopy(): void {
     dialog.className = "x-dialog lightbox";
     dialog.setAttribute("closedby", "any");
     const fullImg = document.createElement("img");
+    fullImg.alt = "";
     const caption = document.createElement("p");
     caption.className = "lightbox-caption";
     const closeBtn = document.createElement("button");
