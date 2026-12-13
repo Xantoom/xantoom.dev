@@ -28,7 +28,8 @@
     --measure: 70ch;
   }
 
-  /* Vixeeny is a native program outside the design system, which has no theme for it: its page takes lavender here. */
+  /* Vixeeny is a native program outside the design system, which has no theme for it: its page takes lavender here,
+     solid, as its graphite logo would vanish as a button. */
   :root[data-x-theme="vixeeny"] {
     --x-brand-1: #43464f;
     --x-brand-2: #2e3038;
@@ -36,6 +37,7 @@
     --x-fill-1: light-dark(#7287fd, #b7bdf8);
     --x-fill-2: light-dark(#7287fd, #b7bdf8);
     --x-fill-3: light-dark(#7287fd, #b7bdf8);
+    --x-fill-solid: light-dark(#7287fd, #b7bdf8);
     --x-on-fill: #181926;
     --x-accent: light-dark(#5160b7, #b7bdf8);
     --x-radius: 0.9;

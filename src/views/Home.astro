@@ -159,7 +159,12 @@ const jsonLd = {
     inset: var(--inset);
     border-radius: 50%;
     padding: 1.5px;
-    background: conic-gradient(from 315deg, var(--x-fill-1), var(--x-fill-3) 50%, var(--x-fill-1));
+    background: conic-gradient(
+      from 315deg,
+      var(--x-brand-1),
+      var(--x-brand-3) 50%,
+      var(--x-brand-1)
+    );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
@@ -428,7 +433,7 @@ const jsonLd = {
 
     .me {
       padding: 2px;
-      background: var(--x-fill);
+      background: var(--x-brand);
       box-shadow: none;
 
       & :global(.logo) {
