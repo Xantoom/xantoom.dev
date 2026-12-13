@@ -53,8 +53,7 @@ src/
   views/                Page bodies, shared by every locale
   pages/                Routes only: thin files that pick a locale and render a view
   components/           UI components; components/mdx/ = components usable in articles
-  styles/global.css     Site-specific tokens and base styles, on top of xantoom-design
-  styles/prose.css      Article typography
+  styles/               The site's own layer over xantoom-design: global, prose (articles), forms, status pages
 public/                 Copied as is: icons, robots.txt, _headers (security headers)
 ```
 
@@ -140,28 +139,16 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
 - **Security:** Astro generates a hash-based CSP (`security.csp` in `astro.config.mjs`).
   No inline `<script>` that is not processed by Astro, no `eval`, no external scripts.
   Response headers are in `public/_headers`.
-- **Performance:** static HTML first, JavaScript only for small progressive enhancements
-  in component `<script>` tags. No UI framework unless a feature truly needs one; if React
-  is ever added, follow Vercel's React best practices.
-- **Accessibility:** WCAG AA contrast in both themes, visible focus, keyboard support,
-  `prefers-reduced-motion` respected for every animation.
-- **Design:** the site uses the Xantoom design system (`xantoom-design`, load its skill, installed
-  on the machine, not in this repository). Use its `--x-*` tokens and `x-*` components, never raw colours in
-  components (except project brand colours from content). Anything useful beyond this site goes to
-  xantoom-design (propose it first). Animate transforms only inside
-  `@media (prefers-reduced-motion: no-preference)`; there is no global reduced-motion override.
-- **Sizes:** use `rem`, not `px` (except 1–2px borders, shadows and media queries). The root
-  font size grows slightly on large screens, and everything in `rem` scales with it.
-- **Icons:** `<Icon name="…" />` inlines icons at build time: Lucide names (`"arrow-right"`),
-  `"si:…"` for brands (Simple Icons). Flags are the design system's: `<Flag code="fr" />`
-  (`xantoom-design/flags`, 3:2, always next to the language's name). Prefer an icon
-  with a `label`/`title` over a short text label when the icon is clear. Never use emoji
-  or Unicode symbols as icons.
-- **Copy:** plain, short and explanatory. No marketing tone, no slogans, no claims that
-  only restate a default (e.g. "no cookies" outside the privacy page). Never address the
-  reader ("tu", "vous", "you"): write impersonally; the author may speak as "je"/"I". Both themes must be checked for every UI change.
-  Avoid generic "AI-looking" UI: no gradient text, no glassmorphism cards, no emoji icons,
-  no decorative blobs.
+- **Performance:** static HTML first, JavaScript only for small progressive enhancements in component `<script>`
+  tags. No UI framework unless a feature truly needs one.
+- **Design:** the Xantoom design system (`xantoom-design`): load its skill and the `frontend-design` skill before any
+  UI work, and follow them (tokens, components, accessibility, motion, sizes, icons). Raw colours only for a project's
+  brand colours from content. Anything useful beyond this site goes to xantoom-design, once proposed and agreed.
+- **Icons:** `<Icon name="…" />` inlines them at build time: Lucide names (`"arrow-right"`), `"si:…"` for brands
+  (Simple Icons). Flags come from `xantoom-design/flags` (`<Flag code="fr" />`), always next to the language's name.
+- **Copy:** plain, short and explanatory. No marketing tone, no slogans, no claim that only restates a default (e.g.
+  "no cookies" outside the privacy page). Never address the reader ("tu", "vous", "you"): write impersonally; the author
+  may speak as "je"/"I".
 - **Legal:** the author's full name appears only once, as GDPR data controller in
   `src/content/pages/*/privacy.md` (art. 13). The legal notice stays anonymous (LCEN art. 1-1).
 - **i18n:** every visible string goes through `useTranslations()`; never hardcode French
@@ -169,8 +156,3 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
 - **Repository hygiene:** this repo is public. No brainstorming, plans or scratch notes in
   tracked files. Working notes go in `docs/`, which is git-ignored.
 - Code and comments are in English. Content is written in French first, then translated.
-
-## Design system
-
-This project uses the Xantoom design system. Before any UI work (pages, components, styles, motion, icons,
-layout), load the `xantoom-design` skill (installed on the machine, not in this repository) and follow it.
