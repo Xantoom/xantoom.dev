@@ -1,8 +1,8 @@
 ---
 name: Vixeeny
 tagline: Captures d'écran et enregistrement vidéo pour Windows.
-description: Application native de capture d'écran et d'enregistrement vidéo pour Windows 10 et 11, écrite en Rust. En version candidate avant la 1.0.
-status: rc
+description: Application native de capture d'écran et d'enregistrement vidéo pour Windows 10 et 11, écrite en Rust.
+status: stable
 order: 3
 logo: vixeeny
 colors: ["#7287fd", "#b7bdf8"]
@@ -20,7 +20,7 @@ features:
   - title: "Reconnaissance de texte"
     text: "Copie le texte d'une zone dans le presse-papiers, sans passer par l'éditeur."
   - title: "Vidéo"
-    text: "Enregistre en H.264, HEVC ou AV1, encodé par NVIDIA NVENC, AMD AMF, Intel QuickSync ou le processeur."
+    text: "Enregistre en H.264, HEVC, VP9 ou AV1, encodé par NVIDIA NVENC, AMD AMF, Intel QuickSync ou le processeur."
   - title: "Audio"
     text: "Met le son du jeu, le micro et les programmes choisis sur des pistes séparées."
   - title: "Replay"

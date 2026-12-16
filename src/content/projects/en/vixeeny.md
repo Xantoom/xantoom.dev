@@ -1,8 +1,8 @@
 ---
 name: Vixeeny
 tagline: Screenshots and screen recording for Windows.
-description: A native screenshot and screen recording app for Windows 10 and 11, written in Rust. In release candidate ahead of 1.0.
-status: rc
+description: A native screenshot and screen recording app for Windows 10 and 11, written in Rust.
+status: stable
 order: 3
 logo: vixeeny
 colors: ["#7287fd", "#b7bdf8"]
@@ -20,7 +20,7 @@ features:
   - title: "Text recognition"
     text: "Copies the text of a region to the clipboard, without opening the editor."
   - title: "Video"
-    text: "Records in H.264, HEVC or AV1, encoded by NVIDIA NVENC, AMD AMF, Intel QuickSync or the processor."
+    text: "Records in H.264, HEVC, VP9 or AV1, encoded by NVIDIA NVENC, AMD AMF, Intel QuickSync or the processor."
   - title: "Audio"
     text: "Puts game sound, microphone and chosen programs on separate tracks."
   - title: "Replay"
