@@ -33,7 +33,7 @@ features:
 
 Vixeeny reste dans la zone de notification et attend un raccourci : rien ne s'affiche avant. Le programme résident est séparé du reste : au repos, il ne prend pas de processeur et environ 55 Mo de mémoire. L'application elle-même ne démarre que pour une action et se ferme ensuite.
 
-L'interface est native, dessinée avec **Direct2D**. La vidéo est encodée avec **FFmpeg**, et la reconnaissance de texte est celle de Windows, sur l'ordinateur. La seule connexion réseau est la vérification des mises à jour sur GitHub.
+L'interface est native, dessinée avec **Direct2D**. La vidéo est encodée avec **FFmpeg**, et la reconnaissance de texte est celle de Windows, sur l'ordinateur. Les seules connexions réseau sont les mises à jour, depuis GitHub, et l'envoi d'un rapport de problème quand il est demandé ([confidentialité](/confidentialite/#vixeeny)).
 
 L'installeur et le `.zip` portable sont sur la page des versions GitHub, pour Windows 10 et 11 en 64 bits. L'installeur propose deux choix : pour tous les comptes du PC (par défaut, nécessaire pour les jeux lancés en administrateur) ou pour un seul compte.
 

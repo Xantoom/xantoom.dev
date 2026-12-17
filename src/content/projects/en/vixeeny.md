@@ -33,7 +33,7 @@ features:
 
 Vixeeny sits in the notification area and waits for a shortcut: nothing shows until then. The resident program is separate from the rest: at rest it takes no processor time and about 55 MB of memory. The app itself only starts for an action and closes afterwards.
 
-The interface is native, drawn with **Direct2D**. Video is encoded with **FFmpeg**, and text recognition is the one built into Windows, on the computer. The only network connection is the update check on GitHub.
+The interface is native, drawn with **Direct2D**. Video is encoded with **FFmpeg**, and text recognition is the one built into Windows, on the computer. The only network connections are the updates, from GitHub, and sending a problem report when asked to ([privacy](/en/privacy/#vixeeny)).
 
 The installer and the portable `.zip` are on the GitHub releases page, for 64-bit Windows 10 and 11. The installer offers two choices: for all accounts on the PC (the default, needed for games started as administrator) or for your account only.
 
