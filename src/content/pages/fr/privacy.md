@@ -61,7 +61,7 @@ Les liens vers d'autres sites (GitHub, sites des applications) mènent à des se
 
 Vixeeny n'envoie un rapport que si le bouton « Envoyer » est pressé dans sa fenêtre de signalement, ouverte à la demande ou proposée après un plantage. Le texte du rapport peut être lu avant l'envoi avec « Voir le rapport ». La copie de la mémoire décrite plus bas n'y figure pas.
 
-- Données : version de Vixeeny et de Windows, écrans, cartes graphiques et leurs pilotes, encodeurs vidéo, réglages, journaux techniques des trois derniers jours et derniers plantages. Les réglages et les journaux peuvent citer des noms de jeux, de programmes, de dossiers et de fichiers.
+- Données : version de Vixeeny et de Windows, processeur, mémoire, espace libre du disque, nombre d'appareils audio, écrans, cartes graphiques et leurs pilotes, encodeurs vidéo, droits d'administrateur ou non, réglages, journaux techniques des trois derniers jours et derniers plantages. Les réglages et les journaux peuvent citer des noms de jeux, de programmes, de dossiers et de fichiers.
 - Données facultatives : une description du problème et un contact (e-mail ou Discord) pour recevoir une réponse.
 - Après un plantage : une copie partielle de la mémoire de Vixeeny, quand il y en a une. Elle sert à trouver l'endroit du plantage et peut contenir par hasard des données personnelles affichées ou traitées à ce moment.
 - Retiré du texte avant l'envoi : le nom du compte Windows, celui de l'ordinateur et le chemin du dossier personnel.

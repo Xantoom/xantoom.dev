@@ -61,7 +61,7 @@ Links to other sites (GitHub, app websites) lead to services with their own rule
 
 Vixeeny only sends a report when "Send" is pressed in its report window, opened on request or offered after a crash. The text of the report can be read before sending with "View the report". The memory copy described below is not part of it.
 
-- Data: version of Vixeeny and Windows, displays, graphics cards and their drivers, video encoders, settings, technical logs of the last three days and latest crashes. The settings and logs may name games, programs, folders and files.
+- Data: version of Vixeeny and Windows, processor, memory, free disk space, number of audio devices, displays, graphics cards and their drivers, video encoders, administrator rights or not, settings, technical logs of the last three days and latest crashes. The settings and logs may name games, programs, folders and files.
 - Optional data: a description of the problem and a contact (email or Discord) to get a reply.
 - After a crash: a partial copy of Vixeeny's memory, when there is one. It is used to find where the crash happened and may by chance hold personal data shown or processed at that moment.
 - Removed from the text before sending: the name of the Windows account, the name of the computer and the path of the user folder.
