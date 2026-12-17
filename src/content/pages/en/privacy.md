@@ -65,7 +65,7 @@ Vixeeny only sends a report when "Send" is pressed in its report window, opened 
 - Optional data: a description of the problem and a contact (email or Discord) to get a reply.
 - After a crash: a partial copy of Vixeeny's memory, when there is one. It is used to find where the crash happened and may by chance hold personal data shown or processed at that moment.
 - Removed from the text before sending: the name of the Windows account, the name of the computer and the path of the user folder.
-- IP address: used on reception to limit the number of reports, never saved with the report.
+- IP address: used on reception to limit the number of reports, never saved. To count what one connection sends, an encrypted fingerprint of it is kept until the following night, with no link to the reports. Its key changes every day and is deleted: the address cannot be found from the backups.
 - Purpose: understanding and fixing Vixeeny's problems, and replying when a contact is left.
 - Legal basis: legitimate interest in fixing the software's defects.
 - Sending a report is not mandatory: Vixeeny works the same without it.

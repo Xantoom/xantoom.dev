@@ -65,7 +65,7 @@ Vixeeny n'envoie un rapport que si le bouton « Envoyer » est pressé dans sa
 - Données facultatives : une description du problème et un contact (e-mail ou Discord) pour recevoir une réponse.
 - Après un plantage : une copie partielle de la mémoire de Vixeeny, quand il y en a une. Elle sert à trouver l'endroit du plantage et peut contenir par hasard des données personnelles affichées ou traitées à ce moment.
 - Retiré du texte avant l'envoi : le nom du compte Windows, celui de l'ordinateur et le chemin du dossier personnel.
-- Adresse IP : utilisée au moment de la réception pour limiter le nombre d'envois, jamais enregistrée avec le rapport.
+- Adresse IP : utilisée au moment de la réception pour limiter le nombre d'envois, jamais enregistrée. Pour compter les envois d'une même connexion, une empreinte chiffrée en est gardée jusqu'à la nuit suivante, sans lien avec les rapports. Sa clé change chaque jour et est effacée : les sauvegardes ne permettent pas de retrouver l'adresse.
 - Finalité : comprendre et corriger les problèmes de Vixeeny, et répondre si un contact est laissé.
 - Base légale : intérêt légitime à corriger les défauts du logiciel.
 - Envoyer un rapport n'est pas obligatoire : Vixeeny fonctionne de la même façon sans.
