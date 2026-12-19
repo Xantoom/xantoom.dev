@@ -18,25 +18,25 @@
     "new-post": "bun scripts/new-post.ts"
   },
   "dependencies": {
-    "@astrojs/mdx": "8.1.6",
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2",
     "sharp": "0.35.6",
     "xantoom-design": "github:Xantoom/xantoom-design#v0.30.0"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.3",
-    "@astrojs/ts-content-mapper": "0.2.0",
+    "@astrojs/compiler-rs": "0.6.0",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@fontsource/geist": "5.3.1",
-    "@iconify-json/lucide": "1.2.161",
-    "@iconify-json/simple-icons": "1.2.104",
-    "@iconify/utils": "3.1.7",
-    "@types/node": "26.6.11",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
-    "satori": "0.63.2",
-    "tsrs": "7.1.0-beta.tsrs6",
-    "wrangler": "4.169.1"
+    "@iconify-json/lucide": "1.2.168",
+    "@iconify-json/simple-icons": "1.2.107",
+    "@iconify/utils": "3.1.8",
+    "@types/node": "26.6.12",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "satori": "0.67.1",
+    "tsrs": "7.1.0",
+    "wrangler": "4.176.0"
   }
 }
