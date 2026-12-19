@@ -9,8 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "preview:cf": "wrangler dev",
-    "check": "astro sync && tsrs --noEmit --runExternalCode",
-    "lint": "oxlint && xantoom-design lint",
+    "check": "astro sync && bun check --no-script --runExternalCode",
+    "lint": "bun lint --no-script && xantoom-design lint",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "verify": "bun run fmt:check && bun run lint && bun run check && bun run build",
@@ -34,9 +34,7 @@
     "@iconify/utils": "3.1.8",
     "@types/node": "26.6.12",
     "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
     "satori": "0.67.1",
-    "tsrs": "7.1.0",
     "wrangler": "4.176.0"
   }
 }

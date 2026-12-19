@@ -23,8 +23,8 @@ Always use Bun.
 | `bun run preview`    | Serve the production build locally                                               |
 | `bun run preview:cf` | Serve `dist/` with Wrangler as on Cloudflare, `_headers` applied (needs Node.js) |
 | `bun run fmt`        | Format with oxfmt (`.astro`, `.ts`, `.css`, `.md`, `.mdx`, `.json`)              |
-| `bun run lint`       | oxlint, then the design system's own lint                                        |
-| `bun run check`      | Type check, `.astro` included (tsrs + `@astrojs/ts-content-mapper`)              |
+| `bun run lint`       | `bun lint`, then the design system's own lint                                    |
+| `bun run check`      | Type check, `.astro` included (`bun check` + `@astrojs/ts-content-mapper`)       |
 | `bun run verify`     | Everything CI runs: format check, lint, types, build                             |
 | `bun run deploy`     | Manual build and `wrangler deploy` (normally CI deploys, see below)              |
 | `bun run new-post`   | Create a draft article in both languages (see "Writing an article")              |
@@ -36,8 +36,8 @@ and pull request; a push to `main` that passes them is deployed to production
 Notes:
 
 - `bun fmt` does not support `.astro` files, so formatting uses oxfmt directly.
-- Types go through tsrs (the Rust port of TypeScript 7.1, pinned exactly), never `tsc`. `astro check` does not
-  support TypeScript 7: do not add `@astrojs/check` back. oxlint cannot pass `--runExternalCode` to tsrs, so the
+- Types go through `bun check` (with `--runExternalCode` for `.astro` files), never `tsc`. `astro check` does not
+  support TypeScript 7: do not add `@astrojs/check` back. `bun lint` cannot pass `--runExternalCode`, so the
   lint is not type-aware.
 
 ## Structure
