@@ -15,19 +15,20 @@ Static Astro site deployed to Cloudflare Workers (static assets only, no server 
 
 Always use Bun.
 
-| Command              | What it does                                                                     |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `bun install`        | Install dependencies                                                             |
-| `bun run dev`        | Dev server on http://localhost:4321 (draft posts are visible here)               |
-| `bun run build`      | Production build to `dist/`                                                      |
-| `bun run preview`    | Serve the production build locally                                               |
-| `bun run preview:cf` | Serve `dist/` with Wrangler as on Cloudflare, `_headers` applied (needs Node.js) |
-| `bun run fmt`        | Format with oxfmt (`.astro`, `.ts`, `.css`, `.md`, `.mdx`, `.json`)              |
-| `bun run lint`       | `bun lint`, then the design system's own lint                                    |
-| `bun run check`      | Type check, `.astro` included (`bun check` + `@astrojs/ts-content-mapper`)       |
-| `bun run verify`     | Everything CI runs: format check, lint, types, build                             |
-| `bun run deploy`     | Manual build and `wrangler deploy` (normally CI deploys, see below)              |
-| `bun run new-post`   | Create a draft article in both languages (see "Writing an article")              |
+| Command                                        | What it does                                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- |
+| `bun install`                                  | Install dependencies                                                              |
+| `bun run dev`                                  | Dev server on http://localhost:4321 (draft posts are visible here)                |
+| `bun run build`                                | Production build to `dist/`                                                       |
+| `bun run preview`                              | Serve the production build locally                                                |
+| `bun run preview:cf`                           | Serve `dist/` with Wrangler as on Cloudflare, `_headers` applied (needs Node.js)  |
+| `bun run fmt`                                  | Format with oxfmt (`.astro`, `.ts`, `.css`, `.md`, `.mdx`, `.json`)               |
+| `bun run lint`                                 | `bun lint`, then the design system's own lint                                     |
+| `bun run check`                                | Type check, `.astro` included (`bun check` + `@astrojs/ts-content-mapper`)        |
+| `bun run verify`                               | Everything CI runs: format check, lint, types, build                              |
+| `bun run deploy`                               | Manual build and `wrangler deploy` (normally CI deploys, see below)               |
+| `bun run new-post`                             | Create a draft article in both languages (see "Writing an article")               |
+| `xantoom-design visual http://localhost:4321/` | Capture phone/wide × light/dark screenshots + overflow/errors via `agent-browser` |
 
 Run `bun run verify` before calling a change done. CI runs the same steps on every push
 and pull request; a push to `main` that passes them is deployed to production
