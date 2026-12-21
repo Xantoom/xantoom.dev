@@ -6,9 +6,9 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'LICENSE']
+    paths-ignore: ["**.md", "LICENSE"]
   pull_request:
-    paths-ignore: ['**.md', 'LICENSE']
+    paths-ignore: ["**.md", "LICENSE"]
   # Run by hand to show the apps' latest versions.
   workflow_dispatch:
 
