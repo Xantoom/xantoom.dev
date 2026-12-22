@@ -1,0 +1,441 @@
+---
+import { DEFAULT_LOCALE, isLocale } from "~/i18n/config";
+import { useTranslations } from "~/i18n/ui";
+
+/**
+ * Interactive FPS cap calculator for G-SYNC / VRR displays.
+ * Computes the NVIDIA App global cap, NVIDIA Reflex automatic cap, and frame time
+ * for standard or custom refresh rates, with a proportional VRR range bar.
+ */
+interface Props {
+  defaultHz?: number;
+}
+
+const { defaultHz = 240 } = Astro.props;
+const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LOCALE;
+const t = useTranslations(locale);
+
+const presets = [60, 120, 144, 165, 240, 360] as const;
+
+function calcCap(hz: number): number {
+  return hz >= 200 ? hz - 5 : hz - 3;
+}
+
+function calcReflex(hz: number): number {
+  return Math.round(hz - (hz * hz) / 3600);
+}
+
+const initialCap = calcCap(defaultHz);
+const initialReflex = calcReflex(defaultHz);
+const initialFrameTime = new Intl.NumberFormat(locale === "fr" ? "fr-FR" : "en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+}).format(1000 / defaultHz);
+
+const scaleMax = defaultHz * 1.12;
+const safePct = ((initialCap / scaleMax) * 100).toFixed(2);
+const marginPct = (((defaultHz - initialCap) / scaleMax) * 100).toFixed(2);
+const uid = `cap-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section
+  class="cap-calc"
+  aria-label={t("cap.title")}
+  data-cap-calc
+  data-locale={locale}
+  data-unit-fps={t("cap.unitFps")}
+  data-unit-hz={t("cap.unitHz")}
+  data-unit-ms={t("cap.unitMs")}
+>
+  <header class="cap-head">
+    <p class="cap-title">{t("cap.title")}</p>
+    <div class="cap-controls" role="group" aria-label={t("cap.refresh")}>
+      <div class="cap-presets">
+        {presets.map((hz) => (
+          <button
+            type="button"
+            class="cap-preset"
+            data-hz={hz}
+            aria-pressed={hz === defaultHz ? "true" : "false"}
+          >
+            {hz} {t("cap.unitHz")}
+          </button>
+        ))}
+      </div>
+      <label class="cap-custom" for={uid}>
+        <span class="x-visually-hidden">{t("cap.custom")}</span>
+        <input
+          id={uid}
+          type="number"
+          min="48"
+          max="540"
+          step="1"
+          value={defaultHz}
+          inputmode="numeric"
+          data-cap-input
+        />
+        <span class="cap-unit" aria-hidden="true">
+          {t("cap.unitHz")}
+        </span>
+      </label>
+    </div>
+  </header>
+
+  <div class="cap-metrics" aria-live="polite">
+    <div class="cap-metric cap-metric-primary">
+      <span class="cap-label">{t("cap.driver")}</span>
+      <strong class="cap-value x-tabular" data-cap-driver>
+        {initialCap} {t("cap.unitFps")}
+      </strong>
+    </div>
+    <div class="cap-metric">
+      <span class="cap-label">{t("cap.reflex")}</span>
+      <strong class="cap-value x-tabular" data-cap-reflex>
+        ~{initialReflex} {t("cap.unitFps")}
+      </strong>
+    </div>
+    <div class="cap-metric">
+      <span class="cap-label">{t("cap.frameTime")}</span>
+      <strong class="cap-value x-tabular" data-cap-frametime>
+        {initialFrameTime} {t("cap.unitMs")}
+      </strong>
+    </div>
+  </div>
+
+  <div class="cap-visual">
+    <div class="cap-bar" role="presentation">
+      <div class="cap-zone cap-zone-safe" data-bar-safe style={`inline-size: ${safePct}%`}></div>
+      <div
+        class="cap-zone cap-zone-margin"
+        data-bar-margin
+        style={`inline-size: ${marginPct}%`}
+      ></div>
+      <div class="cap-zone cap-zone-ceiling"></div>
+    </div>
+    <div class="cap-legend">
+      <span class="cap-legend-item">
+        <span class="cap-dot cap-dot-safe" aria-hidden="true"></span>
+        {t("cap.zoneSafe")} (≤{" "}
+        <span class="x-tabular" data-legend-cap>
+          {initialCap}
+        </span>
+        )
+      </span>
+      <span class="cap-legend-item">
+        <span class="cap-dot cap-dot-margin" aria-hidden="true"></span>
+        {t("cap.zoneMargin")} (
+        <span class="x-tabular" data-legend-range>
+          {initialCap}–{defaultHz}
+        </span>
+        )
+      </span>
+      <span class="cap-legend-item">
+        <span class="cap-dot cap-dot-ceiling" aria-hidden="true"></span>
+        {t("cap.zoneCeiling")} (&gt;{" "}
+        <span class="x-tabular" data-legend-hz>
+          {defaultHz}
+        </span>
+        )
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initCapCalculators() {
+    document.querySelectorAll<HTMLElement>("[data-cap-calc]").forEach((root) => {
+      if (root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const locale = root.dataset.locale === "en" ? "en-US" : "fr-FR";
+      const unitFps = root.dataset.unitFps ?? "FPS";
+      const unitMs = root.dataset.unitMs ?? "ms";
+      const fmt = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+
+      const buttons = root.querySelectorAll<HTMLButtonElement>("[data-hz]");
+      const input = root.querySelector<HTMLInputElement>("[data-cap-input]");
+      const outDriver = root.querySelector<HTMLElement>("[data-cap-driver]");
+      const outReflex = root.querySelector<HTMLElement>("[data-cap-reflex]");
+      const outFrameTime = root.querySelector<HTMLElement>("[data-cap-frametime]");
+      const barSafe = root.querySelector<HTMLElement>("[data-bar-safe]");
+      const barMargin = root.querySelector<HTMLElement>("[data-bar-margin]");
+      const legendCap = root.querySelector<HTMLElement>("[data-legend-cap]");
+      const legendRange = root.querySelector<HTMLElement>("[data-legend-range]");
+      const legendHz = root.querySelector<HTMLElement>("[data-legend-hz]");
+
+      function update(rawHz: number, syncInput = true) {
+        const hz = Math.min(540, Math.max(48, Math.round(rawHz)));
+        const cap = hz >= 200 ? hz - 5 : hz - 3;
+        const reflex = Math.round(hz - (hz * hz) / 3600);
+        const frameTime = fmt.format(1000 / hz);
+
+        if (syncInput && input) input.value = String(hz);
+        if (outDriver) outDriver.textContent = `${cap} ${unitFps}`;
+        if (outReflex) outReflex.textContent = `~${reflex} ${unitFps}`;
+        if (outFrameTime) outFrameTime.textContent = `${frameTime} ${unitMs}`;
+
+        const scaleMax = hz * 1.12;
+        if (barSafe) barSafe.style.inlineSize = `${((cap / scaleMax) * 100).toFixed(2)}%`;
+        if (barMargin)
+          barMargin.style.inlineSize = `${(((hz - cap) / scaleMax) * 100).toFixed(2)}%`;
+
+        if (legendCap) legendCap.textContent = String(cap);
+        if (legendRange) legendRange.textContent = `${cap}–${hz}`;
+        if (legendHz) legendHz.textContent = String(hz);
+
+        buttons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", Number(btn.dataset.hz) === hz ? "true" : "false");
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const hz = Number(btn.dataset.hz);
+          if (Number.isFinite(hz)) update(hz, true);
+        });
+      });
+
+      input?.addEventListener("input", () => {
+        const hz = Number(input.value);
+        if (Number.isFinite(hz) && hz >= 48 && hz <= 540) {
+          update(hz, false);
+        }
+      });
+    });
+  }
+
+  initCapCalculators();
+  document.addEventListener("astro:page-load", initCapCalculators);
+</script>
+
+<style>
+  .cap-calc {
+    margin-block: 2em;
+    border: 1px solid var(--x-line);
+    border-radius: var(--x-radius-md);
+    background: var(--x-surface);
+    overflow: hidden;
+  }
+
+  .cap-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--x-space-3);
+    padding: var(--x-space-3) var(--x-space-4);
+    border-bottom: 1px solid var(--x-line);
+  }
+
+  .cap-title {
+    margin: 0;
+    font-size: var(--x-text-md);
+    font-weight: var(--x-weight-bold);
+    color: var(--x-fg);
+  }
+
+  .cap-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--x-space-2);
+  }
+
+  .cap-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--x-space-1);
+  }
+
+  .cap-preset {
+    min-block-size: 2rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--x-control-border);
+    border-radius: var(--x-radius-sm);
+    background: var(--x-raised);
+    color: var(--x-fg-muted);
+    font-family: var(--x-font-mono);
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-medium);
+    cursor: pointer;
+    transition:
+      background-color var(--x-duration-fast) var(--x-ease-out),
+      border-color var(--x-duration-fast) var(--x-ease-out),
+      color var(--x-duration-fast) var(--x-ease-out);
+
+    &:hover {
+      background: var(--x-hover);
+      color: var(--x-fg);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--x-chosen);
+      border-color: var(--x-chosen-edge);
+      color: var(--x-fg);
+      font-weight: var(--x-weight-bold);
+    }
+
+    &:focus-visible {
+      outline: var(--x-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .cap-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--x-space-1);
+    min-block-size: 2rem;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--x-control-border);
+    border-radius: var(--x-radius-sm);
+    background: var(--x-raised);
+    font-family: var(--x-font-mono);
+    font-size: var(--x-text-sm);
+
+    &:focus-within {
+      outline: var(--x-ring);
+      outline-offset: 2px;
+    }
+
+    & input {
+      inline-size: 3.5rem;
+      border: 0;
+      background: transparent;
+      color: var(--x-fg);
+      font: inherit;
+      text-align: end;
+      outline: none;
+    }
+  }
+
+  .cap-unit {
+    color: var(--x-fg-faint);
+  }
+
+  .cap-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--x-line);
+  }
+
+  .cap-metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--x-space-1);
+    padding: var(--x-space-3) var(--x-space-4);
+    border-inline-end: 1px solid var(--x-line);
+
+    &:last-child {
+      border-inline-end: 0;
+    }
+  }
+
+  .cap-label {
+    font-size: var(--x-text-sm);
+    font-weight: var(--x-weight-medium);
+    color: var(--x-fg-muted);
+  }
+
+  .cap-value {
+    font-family: var(--x-font-mono);
+    font-size: var(--x-text-lg);
+    font-weight: var(--x-weight-bold);
+    color: var(--x-fg);
+  }
+
+  .cap-metric-primary .cap-value {
+    color: var(--x-accent);
+  }
+
+  .cap-visual {
+    display: flex;
+    flex-direction: column;
+    gap: var(--x-space-2);
+    padding: var(--x-space-3) var(--x-space-4);
+  }
+
+  .cap-bar {
+    display: flex;
+    block-size: 0.75rem;
+    border-radius: var(--x-radius-xs);
+    overflow: hidden;
+    background: var(--x-sunken);
+  }
+
+  .cap-zone {
+    block-size: 100%;
+    transition: inline-size var(--x-duration-base) var(--x-ease-out);
+  }
+
+  .cap-zone-safe {
+    background: var(--x-series-3);
+  }
+
+  .cap-zone-margin {
+    background: var(--x-series-2);
+    min-inline-size: 6px;
+  }
+
+  .cap-zone-ceiling {
+    flex: 1;
+    background: var(--x-danger);
+  }
+
+  .cap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--x-space-1) var(--x-space-4);
+    font-size: var(--x-text-sm);
+    color: var(--x-fg-muted);
+  }
+
+  .cap-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--x-space-1);
+  }
+
+  .cap-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    flex: none;
+  }
+
+  .cap-dot-safe {
+    background: var(--x-series-3);
+  }
+
+  .cap-dot-margin {
+    background: var(--x-series-2);
+  }
+
+  .cap-dot-ceiling {
+    background: var(--x-danger);
+  }
+
+  @media (width < 560px) {
+    .cap-metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .cap-metric {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--x-line);
+      padding-block: var(--x-space-2);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .cap-value {
+      font-size: var(--x-text-md);
+    }
+  }
+</style>

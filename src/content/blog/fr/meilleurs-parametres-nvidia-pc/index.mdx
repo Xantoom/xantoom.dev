@@ -1,0 +1,154 @@
+---
+title: Les meilleurs paramètres NVIDIA sur PC (à régler une seule fois)
+description: Les réglages NVIDIA App, G-SYNC et en jeu à appliquer une seule fois pour jouer sans déchirement et avec la latence la plus basse possible, et les fausses bonnes idées à éviter.
+pubDate: 2026-12-22
+category: settings
+tags: [nvidia, g-sync, dlss, latence, pc]
+translationKey: nvidia-pc-settings
+draft: false
+---
+
+import FpsCapCalculator from "~/components/mdx/FpsCapCalculator.astro";
+import SyncModesDiagram from "~/components/mdx/SyncModesDiagram.astro";
+
+Sur PC, les guides d'optimisation NVIDIA tournent souvent autour de dizaines d'options cachées, de clés de registre et de conseils contradictoires vieux de dix ans. En pratique, avec un écran G-SYNC (ou G-SYNC Compatible / FreeSync), une poignée de réglages globaux suffit pour couvrir 99 % des jeux : zéro déchirement d'image, latence minimale, et plus rien à toucher jeu par jeu.
+
+Voici la configuration que j'utilise et pourquoi chaque choix tient la route.
+
+## 1. NVIDIA App : Paramètres globaux
+
+Dans **NVIDIA App > Graphismes > Paramètres globaux**, régler ces six lignes et laisser tout le reste sur **Par défaut** :
+
+<Settings
+  title="NVIDIA App : Paramètres globaux"
+  rows={[
+    {
+      name: "Synchronisation verticale (V-Sync)",
+      value: "Activé",
+      why: "Filet de sécurité pour G-SYNC, sans latence V-Sync sous le plafond FPS",
+      highlight: true,
+    },
+    {
+      name: "Fréquence d'images maximale",
+      value: "Hz − 3 à 5 FPS",
+      why: "Maintient le GPU dans la plage G-SYNC (ex. 141 sur 144 Hz, 235 sur 240 Hz)",
+      highlight: true,
+    },
+    {
+      name: "Mode de faible latence",
+      value: "Activé",
+      why: "Limite la file d'images pré-rendues à 1 sans casser les 1 % lows",
+    },
+    {
+      name: "Taille du cache de nuanceurs",
+      value: "100 Go",
+      why: "Évite que le pilote purge les shaders compilés entre plusieurs jeux",
+    },
+    {
+      name: "Remplacement DLSS : Préréglages de modèle",
+      value: "Recommandé",
+      why: "Applique automatiquement les modèles Transformer adaptés (K, M, L) selon le mode DLSS",
+    },
+    {
+      name: "Mode de gestion de l'alimentation",
+      value: "Normal",
+      why: "Mêmes performances en jeu, sans surconsommation sur le bureau",
+    },
+  ]}
+/>
+
+<Callout type="note" title="Remplacement DLSS sur RTX 20 et 30">
+  En mode **Recommandé**, NVIDIA App applique les modèles Transformer récents : **K** en DLAA /
+  Qualité / Équilibré, **M** en Performance et **L** en Ultra Performance. Les RTX 40 et 50 gèrent
+  ce surcoût sans peine grâce à l'accélération FP8 matérielle ; sur RTX 20 ou 30, si un jeu perd
+  trop de FPS, revenir au réglage par défaut sur ce titre précis.
+</Callout>
+
+### Quel plafond de FPS choisir ?
+
+Le plafond doit rester légèrement sous la fréquence maximale de l'écran : **3 FPS en dessous** jusqu'à 180 Hz, et **3 à 5 FPS en dessous** à partir de 240 Hz (235 ou 237 FPS sur 240 Hz donnent le même résultat). Dans les jeux compatibles **NVIDIA Reflex**, le moteur applique de toute façon son propre plafond automatique encore légèrement plus bas.
+
+<FpsCapCalculator defaultHz={240} />
+
+## 2. Seule exception dans les paramètres de programme
+
+Les benchmarks synthétiques (comme **3DMark**) mesurent le débit brut et ne doivent pas être bridés par le profil global. Dans **NVIDIA App > Graphismes > Paramètres de programme**, ajouter uniquement ces outils avec :
+
+- **Synchronisation verticale** : `Désactivé`
+- **Fréquence d'images maximale** : `Désactivé`
+
+Si d'anciens réglages manuels traînent encore dans NVIDIA App ou NVIDIA Profile Inspector sur certains jeux, cliquer sur **Restaurer** dessus permet de repartir sur un héritage propre du profil global.
+
+## 3. Une vérification dans le Panneau de configuration NVIDIA
+
+Un réglage reste dans l'ancien **Panneau de configuration NVIDIA**, sous **Affichage > Configurer G-SYNC** :
+
+- Cocher **Activer G-SYNC, compatible G-SYNC**.
+- Sélectionner **Activer pour le mode plein écran** (et non « fenêtré et plein écran »).
+- En configuration multi-écrans, n'activer G-SYNC que sur l'écran de jeu principal si les écrans secondaires ont une fréquence différente ou clignotent.
+
+Pourquoi le mode plein écran uniquement suffit-il alors que la plupart des jeux tournent en sans bordure ? Sous Windows 11, l'option système **Paramètres > Système > Écran > Graphismes > Paramètres graphiques par défaut > Optimisations pour les jeux fenêtrés** (activée par défaut) fait passer les jeux sans bordure par le _DXGI Flip Model_, exactement comme DX12 et Vulkan. G-SYNC s'enclenche alors sans passer par le mode fenêtré global, qui provoque souvent des saccades ou du scintillement dans les navigateurs, Discord ou les applications Electron.
+
+## 4. Dans chaque jeu : les 4 seuls réglages à toucher
+
+Une fois le pilote configuré, les menus vidéo des jeux se résument à quatre lignes :
+
+<Settings
+  title="Réglages dans chaque jeu"
+  rows={[
+    {
+      name: "Synchronisation verticale (V-Sync)",
+      value: "Désactivé",
+      why: "Laisse le pilote gérer le filet de sécurité sans bug de triple buffering du moteur",
+      highlight: true,
+    },
+    {
+      name: "Mode d'affichage",
+      value: "Sans bordure",
+      why: "Même latence que le plein écran sous Windows 11, Alt+Tab instantané",
+    },
+    {
+      name: "NVIDIA Reflex",
+      value: "Activé",
+      why: "Activé + Boost en multijoueur compétitif ; remplace le mode faible latence du pilote",
+      highlight: true,
+    },
+    {
+      name: "Limite de FPS",
+      value: "Illimité",
+      why: "Le plafond global (ou Reflex) prend le relais ; libre de brider plus bas en solo pour le silence",
+    },
+  ]}
+/>
+
+<Callout type="tip" title="Pas besoin de RTSS au démarrage">
+  Inutile de garder RivaTuner Statistics Server lancé en permanence. Le limiteur intégré au pilote
+  NVIDIA, combiné à Reflex quand le jeu le propose, donne un frametime propre sans injecter
+  d'overlay supplémentaire susceptible de gêner certains anti-triches.
+</Callout>
+
+## Pourquoi ces choix (et pourquoi éviter les conseils habituels)
+
+La combinaison **G-SYNC + V-Sync activé dans le pilote + plafond FPS** surprend souvent, car beaucoup de guides répètent qu'il faut couper V-Sync partout. Le schéma ci-dessous résume ce qui se passe réellement entre le CPU, le GPU et l'écran :
+
+<SyncModesDiagram />
+
+### « Couper V-Sync partout avec G-SYNC »
+
+C'est le mythe le plus tenace. G-SYNC synchronise l'écran sur le GPU, mais une variation brusque de frametime entre deux images peut quand même arriver pendant le balayage de la dalle. Avec V-Sync coupé, cette image se déchire en bas de l'écran. Avec V-Sync activé **dans le pilote** et un plafond sous la fréquence de l'écran, G-SYNC reste actif en permanence : V-Sync n'ajoute pas sa latence habituelle et se contente d'absorber ces écarts ponctuels.
+
+### « Laisser les FPS illimités sans plafond »
+
+Dès que le jeu atteint la fréquence maximale de l'écran, G-SYNC se coupe. Deux résultats possibles selon V-Sync : soit l'image se déchire, soit V-Sync classique prend le relais en empilant plusieurs images en attente, ce qui alourdit immédiatement la souris. Le plafond à `Hz − 3` (ou `Hz − 5` à 240 Hz et plus) empêche de toucher ce mur.
+
+### « Mode de faible latence sur Ultra »
+
+Le mode **Activé** limite la file d'images pré-rendues à `1`. Le mode **Ultra** la descend à `0` : au moindre micro-ralentissement CPU (chargement d'assets, compilation d'un shader, tâche en arrière-plan), le GPU n'a plus aucune image d'avance et les **1 % lows** décrochent en saccades. Sur les jeux modernes avec **NVIDIA Reflex**, ce réglage du pilote est de toute façon ignoré au profit de Reflex, qui synchronise CPU et GPU directement depuis le moteur sans dégrader la fluidité.
+
+### « Gestion de l'alimentation sur Performances maximales »
+
+Ce réglage bloque la carte graphique à ses fréquences élevées même sur le bureau Windows : 20 à 50 W consommés pour rien, température plus haute et ventilateurs qui tournent au repos. En jeu, dès que la charge arrive, le GPU Boost monte instantanément à sa fréquence maximale en mode **Normal**. Le gain de FPS est nul.
+
+### « Filtrage de texture sur Hautes performances et tweaks de registre »
+
+Les cartes graphiques récentes ne gagnent quasiment rien à dégrader le filtrage anisotrope ou à forcer l'optimisation threadée globalement. Au mieux l'image scintille davantage sur les textures lointaines ; au pire un moteur DX12 ou Vulkan réagit mal à un forçage pilote prévu pour DirectX 9. Laisser tout le reste sur **Par défaut** reste l'option la plus stable.

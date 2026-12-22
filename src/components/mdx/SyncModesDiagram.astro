@@ -1,0 +1,328 @@
+---
+import { DEFAULT_LOCALE, isLocale } from "~/i18n/config";
+import { useTranslations } from "~/i18n/ui";
+
+/**
+ * Interactive tabbed SVG diagram comparing render pipelines across sync configurations:
+ * G-SYNC + V-Sync + Cap (recommended), uncapped V-Sync, and G-SYNC without V-Sync.
+ * Uses xantoom-design's native .x-tabs (enhanced by enhance()).
+ */
+const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LOCALE;
+const t = useTranslations(locale);
+const uid = `sync-${Math.random().toString(36).slice(2, 8)}`;
+
+const modes = [
+  {
+    id: "optimal",
+    tab: t("sync.tab.optimal"),
+    queueText: t("sync.optimal.queue"),
+    displayText: t("sync.optimal.display"),
+    latency: t("sync.optimal.latency"),
+    tearing: t("sync.optimal.tearing"),
+    note: t("sync.optimal.note"),
+    queueTone: "ok",
+    displayTone: "ok",
+    latencyTone: "ok",
+    tearingTone: "ok",
+    frames: 1,
+  },
+  {
+    id: "vsync",
+    tab: t("sync.tab.vsync"),
+    queueText: t("sync.vsync.queue"),
+    displayText: t("sync.vsync.display"),
+    latency: t("sync.vsync.latency"),
+    tearing: t("sync.vsync.tearing"),
+    note: t("sync.vsync.note"),
+    queueTone: "bad",
+    displayTone: "warn",
+    latencyTone: "bad",
+    tearingTone: "ok",
+    frames: 3,
+  },
+  {
+    id: "novsync",
+    tab: t("sync.tab.novsync"),
+    queueText: t("sync.novsync.queue"),
+    displayText: t("sync.novsync.display"),
+    latency: t("sync.novsync.latency"),
+    tearing: t("sync.novsync.tearing"),
+    note: t("sync.novsync.note"),
+    queueTone: "ok",
+    displayTone: "bad",
+    latencyTone: "ok",
+    tearingTone: "bad",
+    frames: 1,
+  },
+] as const;
+---
+
+<section class="sync-diagram" aria-label={t("sync.title")}>
+  <p class="sync-title">{t("sync.title")}</p>
+  <div class="x-tabs">
+    <div class="x-tablist" role="tablist" aria-label={t("sync.tablist")}>
+      {modes.map((mode, i) => (
+        <button
+          class="x-tab"
+          type="button"
+          role="tab"
+          id={`${uid}-tab-${mode.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+        >
+          {mode.tab}
+        </button>
+      ))}
+    </div>
+
+    {modes.map((mode, i) => (
+      <div
+        role="tabpanel"
+        aria-labelledby={`${uid}-tab-${mode.id}`}
+        tabindex="0"
+        hidden={i === 0 ? undefined : "until-found"}
+      >
+        <div class="sync-panel">
+          <svg
+            class="sync-svg"
+            viewBox="0 0 640 128"
+            role="img"
+            aria-label={`${mode.tab}: ${mode.note}`}
+          >
+            {/* Stage 1: CPU */}
+            <rect x="8" y="20" width="102" height="84" rx="10" class="node" />
+            <text x="59" y="56" text-anchor="middle" class="node-title">
+              {t("sync.stage.cpu")}
+            </text>
+            <text x="59" y="78" text-anchor="middle" class="node-sub">
+              Input
+            </text>
+
+            {/* Arrow 1 */}
+            <path d="M114 62 H142" class="arrow" />
+            <path d="M136 56 L144 62 L136 68" class="arrow-head" />
+
+            {/* Stage 2: Frame Queue */}
+            <rect
+              x="148"
+              y="20"
+              width="156"
+              height="84"
+              rx="10"
+              class:list={["node", `tone-${mode.queueTone}`]}
+            />
+            <text x="226" y="46" text-anchor="middle" class="node-title">
+              {t("sync.stage.queue")}
+            </text>
+            <g aria-hidden="true">
+              {Array.from({ length: 3 }).map((_, idx) => (
+                <rect
+                  x={176 + idx * 36}
+                  y="56"
+                  width="28"
+                  height="16"
+                  rx="4"
+                  class:list={[
+                    "slot",
+                    idx < mode.frames ? `slot-fill-${mode.queueTone}` : "slot-empty",
+                  ]}
+                />
+              ))}
+            </g>
+            <text x="226" y="92" text-anchor="middle" class="node-sub">
+              {mode.queueText}
+            </text>
+
+            {/* Arrow 2 */}
+            <path d="M308 62 H336" class="arrow" />
+            <path d="M330 56 L338 62 L330 68" class="arrow-head" />
+
+            {/* Stage 3: GPU */}
+            <rect x="342" y="20" width="102" height="84" rx="10" class="node" />
+            <text x="393" y="56" text-anchor="middle" class="node-title">
+              {t("sync.stage.gpu")}
+            </text>
+            <text x="393" y="78" text-anchor="middle" class="node-sub">
+              Render
+            </text>
+
+            {/* Arrow 3 */}
+            <path d="M448 62 H476" class="arrow" />
+            <path d="M470 56 L478 62 L470 68" class="arrow-head" />
+
+            {/* Stage 4: Display */}
+            <rect
+              x="482"
+              y="20"
+              width="150"
+              height="84"
+              rx="10"
+              class:list={["node", `tone-${mode.displayTone}`]}
+            />
+            <text x="557" y="54" text-anchor="middle" class="node-title">
+              {t("sync.stage.display")}
+            </text>
+            <text x="557" y="78" text-anchor="middle" class="node-sub">
+              {mode.displayText}
+            </text>
+          </svg>
+
+          <dl class="sync-stats">
+            <div class="sync-stat">
+              <dt>{t("sync.latency")}</dt>
+              <dd class={`badge-${mode.latencyTone}`}>{mode.latency}</dd>
+            </div>
+            <div class="sync-stat">
+              <dt>{t("sync.tearing")}</dt>
+              <dd class={`badge-${mode.tearingTone}`}>{mode.tearing}</dd>
+            </div>
+          </dl>
+
+          <p class="sync-note">{mode.note}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .sync-diagram {
+    margin-block: 2em;
+    border: 1px solid var(--x-line);
+    border-radius: var(--x-radius-md);
+    background: var(--x-surface);
+    overflow: hidden;
+  }
+
+  .sync-title {
+    margin: 0;
+    padding: var(--x-space-3) var(--x-space-4);
+    font-size: var(--x-text-md);
+    font-weight: var(--x-weight-bold);
+    border-bottom: 1px solid var(--x-line);
+  }
+
+  .sync-diagram .x-tablist {
+    padding-inline: var(--x-space-3);
+    border-bottom: 1px solid var(--x-line);
+  }
+
+  .sync-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--x-space-3);
+    padding: var(--x-space-4);
+  }
+
+  .sync-svg {
+    inline-size: 100%;
+    block-size: auto;
+    font-family: var(--x-font-sans);
+
+    & .node {
+      fill: var(--x-raised);
+      stroke: var(--x-line-strong);
+      stroke-width: 1.25;
+    }
+
+    & .tone-ok {
+      fill: color-mix(in oklab, var(--x-success) 10%, var(--x-raised));
+      stroke: var(--x-success);
+    }
+
+    & .tone-warn {
+      fill: color-mix(in oklab, var(--x-warning) 12%, var(--x-raised));
+      stroke: var(--x-warning);
+    }
+
+    & .tone-bad {
+      fill: color-mix(in oklab, var(--x-danger) 12%, var(--x-raised));
+      stroke: var(--x-danger);
+    }
+
+    & .node-title {
+      fill: var(--x-fg);
+      font-size: var(--x-text-sm);
+      font-weight: var(--x-weight-bold);
+    }
+
+    & .node-sub {
+      fill: var(--x-fg-muted);
+      font-size: var(--x-text-xs);
+      font-family: var(--x-font-mono);
+    }
+
+    & .arrow {
+      fill: none;
+      stroke: var(--x-fg-faint);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+    }
+
+    & .arrow-head {
+      fill: none;
+      stroke: var(--x-fg-faint);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    & .slot-empty {
+      fill: var(--x-sunken);
+      stroke: var(--x-line);
+      stroke-width: 1;
+    }
+
+    & .slot-fill-ok {
+      fill: var(--x-success);
+    }
+
+    & .slot-fill-bad {
+      fill: var(--x-danger);
+    }
+  }
+
+  .sync-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--x-space-2) var(--x-space-6);
+    margin: 0;
+  }
+
+  .sync-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--x-space-2);
+
+    & dt {
+      font-size: var(--x-text-sm);
+      font-weight: var(--x-weight-medium);
+      color: var(--x-fg-muted);
+    }
+
+    & dd {
+      margin: 0;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--x-radius-xs);
+      font-family: var(--x-font-mono);
+      font-size: var(--x-text-sm);
+      font-weight: var(--x-weight-bold);
+    }
+  }
+
+  .badge-ok {
+    background: color-mix(in oklab, var(--x-success) 14%, transparent);
+    color: var(--x-success);
+  }
+
+  .badge-bad {
+    background: color-mix(in oklab, var(--x-danger) 14%, transparent);
+    color: var(--x-danger);
+  }
+
+  .sync-note {
+    margin: 0;
+    font-size: var(--x-text-md);
+    color: var(--x-fg-muted);
+    line-height: 1.6;
+  }
+</style>
