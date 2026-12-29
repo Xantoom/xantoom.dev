@@ -1,6 +1,6 @@
 ---
-title: Best NVIDIA PC gaming settings (set once and forget)
-description: The NVIDIA App, G-SYNC and in-game settings to configure once for tear-free PC gaming with the lowest possible latency, plus the common tweaks to skip.
+title: Best NVIDIA settings for gaming with G-SYNC
+description: How to set up G-SYNC, V-Sync and NVIDIA Reflex to prevent screen tearing while keeping latency low. Includes a frame rate cap calculator.
 pubDate: 2026-12-22
 category: settings
 tags: [nvidia, g-sync, dlss, latency, pc]
@@ -11,144 +11,70 @@ draft: false
 import FpsCapCalculator from "~/components/mdx/FpsCapCalculator.astro";
 import SyncModesDiagram from "~/components/mdx/SyncModesDiagram.astro";
 
-Most NVIDIA optimization guides bury a handful of useful settings under dozens of legacy toggles, registry edits, and decade-old myths. With a G-SYNC (or G-SYNC Compatible / FreeSync) display, a short global profile handles 99% of PC games: zero screen tearing, minimal input latency, and nothing left to micromanage per title.
+For a 144 Hz G-SYNC monitor, a good starting point is to **enable V-Sync in the driver** and **cap the frame rate at 141 FPS**. The NVIDIA App cap still applies even when the game’s frame rate setting reads “Unlimited.”
 
-Here is the setup I run and why each choice works.
+Why leave those three frames of headroom? At 100 FPS, a G-SYNC monitor can drop to 100 Hz to match the game. At 160 FPS, that same monitor can only go up to 144 Hz. If the graphics card switches to a new frame while the monitor is still drawing the previous one, part of the scene looks out of line. It’s easy to spot along the edge of a doorway as the camera pans.
 
-## 1. NVIDIA App: Global Settings
+Vertical sync (V-Sync) prevents tearing. Waiting for the next refresh, however, can delay the moment a mouse movement shows up on screen. Leaving 3 FPS of headroom helps keep the game from hitting that limit.
 
-In **NVIDIA App > Graphics > Global Settings**, set these six options and leave everything else at **Default**:
+## Enable G-SYNC on the right monitor
+
+A 144 Hz monitor can still be running at 60 Hz in Windows. Before setting a frame rate cap, check **Display > Change resolution** in the **NVIDIA Control Panel** and select the highest refresh rate available at the monitor’s native resolution.
+
+Under **Display > Set up G-SYNC**, check **Enable G-SYNC, G-SYNC Compatible** and select **Enable for full screen mode**. On a multi-monitor setup, select the gaming monitor before applying the changes.
+
+The **Display** menu at the top of the window has an option to [show the G-SYNC indicator](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-gb/mergedProjects/nvdspENG/To_know_if_VRR_is_turned_on_in_your_game.htm) in the game. If it shows up in fullscreen but disappears in borderless mode, the first thing to try is **Enable for windowed and full screen mode**.
+
+## NVIDIA App global settings
+
+Under **Graphics > Global Settings**, the right **Max Frame Rate** depends on the monitor. The calculator allows 3 FPS of headroom below 200 Hz and 5 FPS at 200 Hz and above. That gives a cap of 141 FPS at 144 Hz or 235 FPS at 240 Hz. If the game still hits the monitor’s maximum refresh rate, lower the cap by a few more FPS.
+
+<FpsCapCalculator defaultHz={144} />
+
+The **NVIDIA App cap** is the number to enter. The other figure estimates the cap Reflex may apply automatically with G-SYNC and V-Sync enabled. That’s why a game can sit at 138 FPS even with the driver set to 141.
 
 <Settings
-  title="NVIDIA App: Global Settings"
+  title="Recommended settings for a 144 Hz monitor"
   rows={[
-    {
-      name: "Vertical Sync (V-Sync)",
-      value: "On",
-      why: "Acts as a safety net for G-SYNC without adding V-Sync lag below the FPS cap",
-      highlight: true,
-    },
+    { name: "Vertical Sync", value: "On", why: "Prevents screen tearing", highlight: true },
     {
       name: "Max Frame Rate",
-      value: "Hz − 3 to 5 FPS",
-      why: "Keeps frame rate inside the G-SYNC range (e.g. 141 on 144 Hz, 235 on 240 Hz)",
+      value: "141 FPS",
+      why: "Leaves 3 FPS of headroom at 144 Hz",
       highlight: true,
     },
     {
       name: "Low Latency Mode",
       value: "On",
-      why: "Caps pre-rendered frames to 1 without hurting 1% lows",
-    },
-    {
-      name: "Shader Cache Size",
-      value: "100 GB",
-      why: "Prevents the driver from evicting compiled shaders across multiple games",
-    },
-    {
-      name: "DLSS Override: Model Presets",
-      value: "Recommended",
-      why: "Automatically applies the right Transformer preset (K, M, L) per DLSS quality mode",
+      why: "Shortens the render queue in supported games without Reflex",
     },
     {
       name: "Power Management Mode",
       value: "Normal",
-      why: "Same gaming performance without wasting power and heat at idle",
+      why: "Lets the GPU adjust clock speeds to match the workload",
     },
   ]}
 />
 
-<Callout type="note" title="DLSS Override on RTX 20 and 30 cards">
-  On **Recommended**, NVIDIA App automatically maps modern Transformer models: **K** for DLAA /
-  Quality / Balanced, **M** for Performance, and **L** for Ultra Performance. RTX 40 and 50 cards
-  handle this easily thanks to hardware FP8 acceleration; on RTX 20 or 30 cards, revert a specific
-  game to default if it drops too many frames.
-</Callout>
-
-### Which FPS cap to pick?
-
-Keep the cap just under the display's maximum refresh rate: **3 FPS below** up to 180 Hz, and **3 to 5 FPS below** at 240 Hz and above (235 or 237 FPS on a 240 Hz panel behave identically). In games with **NVIDIA Reflex**, the engine applies its own slightly lower automatic cap anyway.
-
-<FpsCapCalculator defaultHz={240} />
-
-## 2. The only exception in Program Settings
-
-Synthetic benchmarks (like **3DMark**) measure uncapped throughput and should not hit the global limiter. Under **NVIDIA App > Graphics > Program Settings**, override only benchmark tools with:
-
-- **Vertical Sync**: `Off`
-- **Max Frame Rate**: `Off`
-
-If older manual overrides are still sitting in NVIDIA App or NVIDIA Profile Inspector for specific games, clicking **Restore** lets them inherit the global profile cleanly.
-
-## 3. One check in the NVIDIA Control Panel
-
-One setting still lives in the classic **NVIDIA Control Panel**, under **Display > Set up G-SYNC**:
-
-- Check **Enable G-SYNC, G-SYNC Compatible**.
-- Select **Enable for full screen mode** (not "windowed and full screen").
-- On multi-monitor setups, enable G-SYNC only on the primary gaming monitor if secondary displays use different refresh rates or flicker.
-
-Why does full-screen mode work even when games run in Borderless Windowed? On Windows 11, **Settings > System > Display > Graphics > Default graphics settings > Optimizations for windowed games** (enabled by default) upgrades borderless games to the _DXGI Flip Model_, just like native DX12 and Vulkan. G-SYNC engages cleanly without turning on global windowed VRR, which frequently causes stutter or flicker in browsers, Discord, and Electron apps.
-
-## 4. In each game: the only 4 settings to touch
-
-With the driver configured once, in-game video menus come down to four lines:
-
-<Settings
-  title="In-game settings"
-  rows={[
-    {
-      name: "Vertical Sync (V-Sync)",
-      value: "Off",
-      why: "Lets driver V-Sync handle the safety net without game-engine triple-buffering quirks",
-      highlight: true,
-    },
-    {
-      name: "Display Mode",
-      value: "Borderless",
-      why: "Same latency as fullscreen on Windows 11, instant Alt+Tab",
-    },
-    {
-      name: "NVIDIA Reflex",
-      value: "On",
-      why: "On + Boost in competitive multiplayer; overrides driver Low Latency Mode",
-      highlight: true,
-    },
-    {
-      name: "FPS Limit",
-      value: "Unlimited",
-      why: "Driver cap (or Reflex) takes over; a lower cap still works in single-player for quieter fans",
-    },
-  ]}
-/>
-
-<Callout type="tip" title="No need to keep RTSS running at startup">
-  RivaTuner Statistics Server does not need to stay open in the background. NVIDIA's built-in frame
-  limiter, paired with Reflex where supported, delivers clean frame pacing without an extra hook or
-  overlay that can clash with anti-cheat systems.
-</Callout>
-
-## Why these choices work (and what common advice gets wrong)
-
-Combining **G-SYNC + driver V-Sync On + an FPS cap** often looks counterintuitive because many guides insist on turning V-Sync off everywhere. The diagram below shows what actually happens between the CPU, GPU, and display:
+The diagram compares what happens when the game can render more frames than the monitor can display. The number of queued frames varies by game.
 
 <SyncModesDiagram />
 
-### "Turn V-Sync off everywhere with G-SYNC"
+## Which settings belong in the game?
 
-This is the most persistent myth. G-SYNC matches the display refresh to the GPU, yet sudden frame-time variance can still land mid-scanout. With V-Sync completely off, that frame tears near the bottom edge of the screen. With **driver V-Sync On** and a cap below the panel's maximum refresh rate, G-SYNC stays active continuously: traditional V-Sync input lag never triggers, and those stray frame-time spikes are absorbed cleanly.
+Set **NVIDIA Reflex** to **On** whenever available. The game engine can then time the work it sends to the graphics card. [Reflex overrides the driver’s low latency mode](https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/), so the global profile can stay as it is.
 
-### "Leave FPS uncapped with G-SYNC"
+The best place to enable **V-Sync** depends on the display mode.
 
-The moment frame rate reaches the display's maximum refresh rate, G-SYNC turns off. Depending on V-Sync, frames either start tearing or pile up in a V-Sync queue, spiking mouse latency immediately. Capping at `Hz − 3` (or `Hz − 5` at 240 Hz and higher) prevents hitting that ceiling.
+- **In fullscreen**, turn off V-Sync in the game because the driver handles it.
+- **In windowed or borderless mode**, turn on V-Sync in the game if tearing persists. The driver setting doesn’t always apply in this mode.
 
-### "Set Low Latency Mode to Ultra"
+Setting the in-game frame rate to **Unlimited** leaves the cap to the driver. A lower cap can help keep fan noise down. In a single-player game that fluctuates between 100 and 140 FPS, for instance, a 90 FPS cap reduces the load on the graphics card.
 
-**On** caps the pre-rendered frame queue to `1`. **Ultra** drops it to `0`: on any brief CPU hitch (asset streaming, shader compilation, background task), the GPU has zero buffered frames left and **1% lows** drop into visible stutter. In modern games supporting **NVIDIA Reflex**, the driver setting is ignored anyway in favor of Reflex, which paces CPU and GPU directly inside the engine without harming frame-time stability.
+## When does a game need its own profile?
 
-### "Set Power Management Mode to Prefer Maximum Performance"
+If a game stays at 60 FPS despite a global cap of 141, check **Graphics > Program Settings**. An old profile may still enforce its own cap. In that case, restoring the global value for that game removes the limit.
 
-Forcing maximum performance locks high clocks even on the Windows desktop: 20 to 50 W wasted at idle, higher temperatures, and louder fans for zero extra FPS in games. Under **Normal**, GPU Boost ramps to full clocks the instant a 3D load starts.
+For DLSS, leave **DLSS Override > Model Presets** on **Recommended**. If performance drops on an RTX 20 or 30 series card, switch back to the default for that game and compare frame rates in the same spot using the same save.
 
-### "Texture Filtering on High Performance and registry tweaks"
-
-Modern GPUs gain practically nothing from degrading texture filtering or forcing threaded optimization globally. At best, distant textures shimmer more; at worst, DX12 or Vulkan engines misbehave under driver overrides meant for DirectX 9. Leaving everything else on **Default** is the safest baseline.
+For a benchmark like **3DMark**, turn off **Vertical Sync** and **Max Frame Rate** in the benchmark’s profile. Otherwise, two cards capable of exceeding 141 FPS could both end up showing 141.
