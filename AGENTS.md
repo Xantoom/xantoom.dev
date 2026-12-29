@@ -103,6 +103,23 @@ Technologies in a project's `stack` get an icon from `src/lib/stack.ts`; add new
 
 Code blocks are highlighted by Shiki at build time, with light and dark themes.
 
+#### Best settings guides (`category: settings`)
+
+- Use the French and English NVIDIA G-SYNC articles as structural examples. Write impersonally
+  throughout, including titles, descriptions, captions and tables. Avoid first person singular
+  and plural, personal preferences and direct address in every language.
+- Start the body with `## Les réglages en bref` in French and `## Settings at a glance` in English.
+  Group short bullets by menu in setup order. Use `Option → **value**` and include any condition
+  that changes the choice. The summary should be usable on its own.
+- Follow with sections explaining the goal, the trade-offs, where to find each option and how
+  to check the result. Cover exceptions and per-game overrides where relevant.
+- Research every setting before recommending it. Check current official documentation, release
+  notes and localized menus for names, paths, available values, dependencies and version or
+  hardware limits. Use reproducible independent tests for performance claims. Link sources
+  near the advice they support. Identify estimates and starting points, and omit unverified claims.
+- Cross-check the summary, explanations, tables, calculators and translations for consistent
+  values, units and exceptions before publishing.
+
 ### Projects
 
 `src/content/projects/<locale>/<slug>.md`. `logo` names the app's logo in `xantoom-design/brand/`
@@ -149,7 +166,7 @@ The About page is MDX and lists the apps with `<AppList />` (`components/mdx/App
   (Simple Icons). Flags come from `xantoom-design/flags` (`<Flag code="fr" />`), always next to the language's name.
 - **Copy:** plain, short and explanatory. No marketing tone, no slogans, no claim that only restates a default (e.g.
   "no cookies" outside the privacy page). Never address the reader ("tu", "vous", "you"): write impersonally; the author
-  may speak as "je"/"I".
+  may speak as "je"/"I" outside best settings guides.
 - **Legal:** the author's full name appears only once, as GDPR data controller in
   `src/content/pages/*/privacy.md` (art. 13). The legal notice stays anonymous (LCEN art. 1-1).
 - **i18n:** every visible string goes through `useTranslations()`; never hardcode French

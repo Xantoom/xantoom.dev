@@ -16,20 +16,21 @@ import SyncModesDiagram from "~/components/mdx/SyncModesDiagram.astro";
 **Panneau de configuration NVIDIA**
 
 - Fréquence de rafraîchissement → **maximum disponible** à la résolution native
-- G-SYNC → **activé pour le mode plein écran**
+- G-SYNC → **plein écran** pour le plein écran exclusif, **fenêtré et plein écran** pour le mode sans bordure
 
-**NVIDIA App > Graphismes > Paramètres globaux**
+**NVIDIA App > Graphismes > Paramètres globaux ou profil du jeu**
 
-- Synchronisation verticale et mode de faible latence → **Activé** pour les deux
-- Fréquence d’images maximale → **141 FPS à 144 Hz**, **162 FPS à 165 Hz**, **235 FPS à 240 Hz**. Pour les autres écrans, retirer 3 FPS, ou 5 à partir de 200 Hz.
-- Gestion de l’alimentation → **Normal**
-- Remplacement DLSS > Préréglages de modèle → **Recommandé**
+- Synchronisation verticale → **Activé** en plein écran exclusif. En mode fenêtré, sans bordure ou sur un portable à graphismes hybrides, laisser le jeu la gérer.
+- Mode de faible latence → **Ultra** dans le profil des jeux compatibles sans Reflex
+- Fréquence d’images maximale → **Désactivé** si une limite automatique est déjà active. Sinon, essayer **141 FPS à 144 Hz**, **162 FPS à 165 Hz** ou **235 FPS à 240 Hz**.
+- Mode de gestion de l’alimentation → **Normal** si disponible
+- Remplacement DLSS (facultatif) → **Recommandé** pour les préréglages de modèle
 
 **Dans le jeu**
 
 - NVIDIA Reflex → **Activé** si disponible
-- Limite de FPS → **Illimité**
-- V-Sync → **Désactivé** en plein écran. En mode fenêtré ou sans bordure, l’activer si l’image se déchire encore.
+- Limite de FPS → **Illimité** si les FPS sont déjà limités par Reflex ou le pilote
+- V-Sync → **Désactivé** si le pilote s’en charge, **Activé** en mode fenêtré, sans bordure ou sur un portable à graphismes hybrides
 
 ## Pourquoi limiter un jeu à 141 FPS sur un écran 144 Hz ?
 
@@ -41,20 +42,22 @@ La synchronisation verticale (V-Sync) évite cette déchirure. En revanche, si l
 
 Un écran 144 Hz peut très bien fonctionner à 60 Hz sous Windows. Avant de choisir une limite de FPS, vérifier la fréquence dans le **Panneau de configuration NVIDIA**, sous **Affichage > Changer la résolution**, et sélectionner la plus élevée disponible à la résolution native.
 
-Dans **Affichage > Configurer G-SYNC**, cocher **Activer G-SYNC, compatible G-SYNC**, puis **Activer pour le mode plein écran**. Si plusieurs écrans sont branchés, sélectionner celui qui sert au jeu avant d’appliquer les changements.
+Sous **Affichage**, ouvrir la [configuration de G-SYNC](https://www.nvidia.com/content/Control-Panel-Help/vLatest/fr-fr/mergedProjects/nvdspFRA/To_use_variable_refresh_rates.htm) et activer G-SYNC pour l’écran principal. Pour jouer en mode sans bordure, sélectionner **Mode fenêtré et plein écran**. Si les applications de bureau scintillent, essayer le mode plein écran seul et passer le jeu en plein écran exclusif.
 
-Pour vérifier que G-SYNC fonctionne en jeu, le menu **Affichage** en haut de la fenêtre permet d’[afficher l’indicateur G-SYNC](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-gb/mergedProjects/nvdspENG/To_know_if_VRR_is_turned_on_in_your_game.htm). Si l’indicateur apparaît en plein écran mais disparaît en mode sans bordure, le premier réglage à essayer est **Activer pour le mode fenêtré et plein écran**.
+Dans **Gérer les paramètres 3D**, vérifier que **Technologie du moniteur** indique **G-SYNC** ou **Compatible G-SYNC** si l’option apparaît. Le menu **Affichage** permet ensuite d’[afficher l’indicateur G-SYNC](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-gb/mergedProjects/nvdspENG/To_know_if_VRR_is_turned_on_in_your_game.htm) pour confirmer son activation en jeu.
 
-## Les paramètres globaux de NVIDIA App
+## Quand limiter les FPS dans NVIDIA App ?
 
-Dans **Graphismes > Paramètres globaux**, le réglage **Fréquence d’images maximale** dépend de l’écran. Le calculateur propose une marge de 3 FPS en dessous de 200 Hz et de 5 FPS à partir de 200 Hz, soit 141 FPS à 144 Hz ou 235 FPS à 240 Hz. Si le jeu atteint encore la fréquence maximale de l’écran, réduire la limite de quelques FPS.
+Avec G-SYNC et la V-Sync, Reflex ou le mode de faible latence **Ultra** peuvent déjà limiter les FPS. Sur un écran 144 Hz, si le compteur se stabilise vers 138 FPS dans une scène où le jeu dépasse habituellement 144 FPS, ajouter une limite à 141 FPS ne changera rien.
+
+Si le jeu atteint encore 144 FPS, choisir un seul limiteur manuel, celui du jeu ou **Fréquence d’images maximale** dans NVIDIA App. [Les tests de Blur Busters](https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/14/) suggèrent de garder au moins 3 FPS de marge. Le calculateur propose 5 FPS à partir de 200 Hz par précaution. Cette marge peut être ajustée selon le jeu.
 
 <FpsCapCalculator defaultHz={144} />
 
-La valeur à saisir est celle de la ligne **Plafond NVIDIA App**. L’autre chiffre est une estimation de la limite que Reflex peut appliquer automatiquement avec G-SYNC et la V-Sync. Un jeu qui tourne à 138 FPS avec une limite à 141 peut donc fonctionner comme prévu.
+**Plafond NVIDIA App** donne une valeur de départ pour le réglage manuel. **Plafond auto Reflex** est une estimation. Seul le compteur en jeu permet de constater la limite effective.
 
 <Settings
-  title="Réglages recommandés pour un écran 144 Hz"
+  title="Exemple à 144 Hz en plein écran exclusif, sans Reflex ni limite automatique"
   rows={[
     {
       name: "Synchronisation verticale",
@@ -70,29 +73,31 @@ La valeur à saisir est celle de la ligne **Plafond NVIDIA App**. L’autre chif
     },
     {
       name: "Mode de faible latence",
-      value: "Activé",
-      why: "Réduit la file d’attente dans les jeux compatibles sans Reflex",
+      value: "Ultra",
+      why: "Réduit la file d’attente si le jeu le prend en charge",
     },
     {
       name: "Mode de gestion de l’alimentation",
-      value: "Normal",
+      value: "Normal si disponible",
       why: "Laisse la carte adapter ses fréquences à la charge",
     },
   ]}
 />
 
-Le schéma compare ce qui se passe quand le jeu peut produire plus d’images que l’écran ne peut en afficher. Le nombre d’images en attente varie selon le jeu.
+Dans les [paramètres 3D du pilote](https://www.nvidia.com/content/Control-Panel-Help/vLatest/fr-fr/mergedProjects/nv3dFRA/Manage_3D_Settings_%28reference%29.htm), le mode **Normal** laisse la carte adapter ses fréquences à la charge. Si le libellé diffère, conserver la gestion par défaut du pilote.
+
+Le schéma illustre trois cas de synchronisation. Les tailles de file sont des exemples et varient selon le jeu.
 
 <SyncModesDiagram />
 
 ## Que régler dans le jeu ?
 
-Quand le jeu propose **NVIDIA Reflex**, le réglage recommandé est **Activé**. Le moteur du jeu choisit alors quand envoyer le travail à la carte graphique. [Reflex prend la priorité sur le mode de faible latence du pilote](https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/). Le profil global peut donc rester tel quel.
+Quand le jeu propose **NVIDIA Reflex**, choisir **Activé**. [NVIDIA recommande Reflex en priorité](https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/). Sans Reflex, essayer **Mode de faible latence > Ultra** dans **Graphismes > Paramètres de programme** pour le jeu concerné. Si la limite automatique fonctionne, désactiver le plafond manuel du profil.
 
 Pour la **V-Sync**, le choix dépend du mode d’affichage.
 
-- **En plein écran**, désactiver la V-Sync dans le jeu puisque le pilote s’en charge.
-- **En mode fenêtré ou sans bordure**, activer la V-Sync dans le jeu si l’image se déchire encore. Le réglage du pilote ne s’applique pas toujours dans ce mode.
+- **En plein écran exclusif**, désactiver la V-Sync dans le jeu si elle est activée dans le pilote.
+- **En mode fenêtré ou sans bordure, ou sur un portable en mode hybride MS Hybrid**, activer la V-Sync dans le jeu et laisser l’application gérer ce réglage dans le pilote.
 
 Pour la **limite de FPS**, l’option **Illimité** laisse le pilote gérer le plafond. Une limite plus basse peut toutefois réduire le bruit des ventilateurs. Dans un jeu solo qui oscille entre 100 et 140 FPS, par exemple, une limite à 90 FPS allège la charge de la carte graphique.
 
@@ -100,6 +105,6 @@ Pour la **limite de FPS**, l’option **Illimité** laisse le pilote gérer le p
 
 Un jeu reste bloqué à 60 FPS alors que la limite globale est à 141 ? Dans **Graphismes > Paramètres de programme**, un ancien profil peut encore imposer sa propre limite. Rétablir la valeur globale pour ce jeu suffit alors à lever le blocage.
 
-Pour le DLSS, **Remplacement DLSS > Préréglages de modèle** peut rester sur **Recommandé**. Si les performances baissent sur une RTX 20 ou 30, revenir au réglage par défaut pour ce jeu et comparer les FPS au même endroit dans la même sauvegarde.
+Le DLSS est indépendant de G-SYNC. Pour les jeux compatibles, le préréglage **Recommandé** du remplacement DLSS adapte le modèle au mode de qualité. [NVIDIA précise que les modèles de DLSS 4.5](https://www.nvidia.com/en-us/geforce/forums/geforce-graphics-cards/5/580689/dlss-45-super-resolution-faq-updated-jan-14/) peuvent coûter davantage de FPS sur les RTX 20 et 30. Si les performances baissent, comparer avec le modèle K de DLSS 4.0, s’il est disponible, dans la même scène.
 
-Pour un test comme **3DMark**, désactiver la **synchronisation verticale** et la **fréquence d’images maximale** dans le profil du logiciel. Sinon, deux cartes capables de dépasser 141 FPS risquent de finir à égalité à 141.
+Pour comparer des scores **3DMark**, supprimer toute limite de FPS et [désactiver temporairement G-SYNC et la V-Sync comme le recommande UL](https://support.benchmarks.ul.com/support/solutions/articles/44001788420-3dmark-warns-me-that-g-sync-is-enabled-but-i-don-t-have-a-g-sync-compatible-monitor). Après le test, rétablir les réglages de jeu.

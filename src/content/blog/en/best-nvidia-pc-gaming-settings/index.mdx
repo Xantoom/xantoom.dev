@@ -16,20 +16,21 @@ import SyncModesDiagram from "~/components/mdx/SyncModesDiagram.astro";
 **NVIDIA Control Panel**
 
 - Refresh rate → **highest available** at native resolution
-- G-SYNC → **Enable for full screen mode**
+- G-SYNC → **Full screen mode** for exclusive fullscreen, **Windowed and full screen mode** for borderless games
 
-**NVIDIA App > Graphics > Global Settings**
+**NVIDIA App > Graphics > Global Settings or Program Settings**
 
-- Vertical Sync and Low Latency Mode → **On** for both
-- Max Frame Rate → **141 FPS at 144 Hz**, **162 at 165 Hz**, **235 at 240 Hz**. For other refresh rates, subtract 3 FPS, or 5 at 200 Hz and above.
-- Power Management Mode → **Normal**
-- DLSS Override > Model Presets → **Recommended**
+- Vertical Sync → **On** in exclusive fullscreen. In windowed or borderless mode or on a hybrid graphics laptop, let the game control it.
+- Low Latency Mode → **Ultra** in the profile of supported games without Reflex
+- Max Frame Rate → **Off** if Reflex or Ultra already caps the frame rate. Otherwise try **141 FPS at 144 Hz**, **162 FPS at 165 Hz** or **235 FPS at 240 Hz**.
+- Power Management Mode → **Normal** if available
+- DLSS Override (optional) → **Recommended** for the model preset
 
 **In the game**
 
 - NVIDIA Reflex → **On** if available
-- Frame rate limit → **Unlimited**
-- V-Sync → **Off** in fullscreen. In windowed or borderless mode, turn it on if tearing persists.
+- Frame rate limit → **Unlimited** if Reflex or the driver already caps the frame rate
+- V-Sync → **Off** if the driver handles it, **On** in windowed or borderless mode or on a hybrid graphics laptop
 
 ## Why cap a game at 141 FPS on a 144 Hz monitor?
 
@@ -41,20 +42,22 @@ Vertical sync (V-Sync) prevents tearing. Waiting for the next refresh, however, 
 
 A 144 Hz monitor can still be running at 60 Hz in Windows. Before setting a frame rate cap, check **Display > Change resolution** in the **NVIDIA Control Panel** and select the highest refresh rate available at the monitor’s native resolution.
 
-Under **Display > Set up G-SYNC**, check **Enable G-SYNC, G-SYNC Compatible** and select **Enable for full screen mode**. On a multi-monitor setup, select the gaming monitor before applying the changes.
+Under **Display**, open [Set up G-SYNC](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/To_use_variable_refresh_rates.htm) and enable G-SYNC for the primary monitor. For borderless games, select **Windowed and full screen mode**. If desktop apps flicker, try full screen mode only and switch the game to exclusive fullscreen.
 
-The **Display** menu at the top of the window has an option to [show the G-SYNC indicator](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-gb/mergedProjects/nvdspENG/To_know_if_VRR_is_turned_on_in_your_game.htm) in the game. If it shows up in fullscreen but disappears in borderless mode, the first thing to try is **Enable for windowed and full screen mode**.
+Under **Manage 3D settings**, check that **Monitor Technology** is set to **G-SYNC** or **G-SYNC Compatible** if available. The **Display** menu can [show the G-SYNC indicator](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-gb/mergedProjects/nvdspENG/To_know_if_VRR_is_turned_on_in_your_game.htm) to confirm that G-SYNC is active in the game.
 
-## NVIDIA App global settings
+## When to cap the frame rate in the NVIDIA App
 
-Under **Graphics > Global Settings**, the right **Max Frame Rate** depends on the monitor. The calculator allows 3 FPS of headroom below 200 Hz and 5 FPS at 200 Hz and above. That gives a cap of 141 FPS at 144 Hz or 235 FPS at 240 Hz. If the game still hits the monitor’s maximum refresh rate, lower the cap by a few more FPS.
+With G-SYNC and V-Sync enabled, Reflex or **Ultra** Low Latency Mode may already cap the frame rate. On a 144 Hz monitor, if the counter settles around 138 FPS in a scene that usually runs above 144 FPS, adding a 141 FPS cap won’t change anything.
+
+If the game still reaches 144 FPS, pick one manual limiter, either the in-game setting or **Max Frame Rate** in the NVIDIA App. [Blur Busters’ tests](https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/14/) suggest leaving at least 3 FPS of headroom. The calculator allows 5 FPS at 200 Hz and above as an extra precaution. The margin can be adjusted per game.
 
 <FpsCapCalculator defaultHz={144} />
 
-The **NVIDIA App cap** is the number to enter. The other figure estimates the cap Reflex may apply automatically with G-SYNC and V-Sync enabled. That’s why a game can sit at 138 FPS even with the driver set to 141.
+The **NVIDIA App cap** is a starting point for a manual limit. The **Reflex auto-cap** is an estimate. Check the in-game frame counter for the actual limit.
 
 <Settings
-  title="Recommended settings for a 144 Hz monitor"
+  title="144 Hz example in exclusive fullscreen without Reflex or an automatic cap"
   rows={[
     { name: "Vertical Sync", value: "On", why: "Prevents screen tearing", highlight: true },
     {
@@ -65,29 +68,31 @@ The **NVIDIA App cap** is the number to enter. The other figure estimates the ca
     },
     {
       name: "Low Latency Mode",
-      value: "On",
-      why: "Shortens the render queue in supported games without Reflex",
+      value: "Ultra",
+      why: "Shortens the render queue in supported games",
     },
     {
       name: "Power Management Mode",
-      value: "Normal",
+      value: "Normal if available",
       why: "Lets the GPU adjust clock speeds to match the workload",
     },
   ]}
 />
 
-The diagram compares what happens when the game can render more frames than the monitor can display. The number of queued frames varies by game.
+In the [driver’s 3D settings](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nv3d/Manage_3D_Settings_%28Reference%29.htm), **Normal** lets the GPU adjust clock speeds to match the workload. If the label differs, keep the driver default.
+
+The diagram illustrates three sync modes. Queue sizes are examples and vary by game.
 
 <SyncModesDiagram />
 
 ## Which settings belong in the game?
 
-Set **NVIDIA Reflex** to **On** whenever available. The game engine can then time the work it sends to the graphics card. [Reflex overrides the driver’s low latency mode](https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/), so the global profile can stay as it is.
+Set **NVIDIA Reflex** to **On** whenever available. [NVIDIA recommends Reflex first](https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/). For games without Reflex, try **Low Latency Mode > Ultra** under **Graphics > Program Settings** for that game. If the automatic cap works, disable the profile’s manual cap.
 
 The best place to enable **V-Sync** depends on the display mode.
 
-- **In fullscreen**, turn off V-Sync in the game because the driver handles it.
-- **In windowed or borderless mode**, turn on V-Sync in the game if tearing persists. The driver setting doesn’t always apply in this mode.
+- **In exclusive fullscreen**, turn off V-Sync in the game if the driver handles it.
+- **In windowed or borderless mode, or on an MS Hybrid laptop**, enable V-Sync in the game and let the application control it in the driver.
 
 Setting the in-game frame rate to **Unlimited** leaves the cap to the driver. A lower cap can help keep fan noise down. In a single-player game that fluctuates between 100 and 140 FPS, for instance, a 90 FPS cap reduces the load on the graphics card.
 
@@ -95,6 +100,6 @@ Setting the in-game frame rate to **Unlimited** leaves the cap to the driver. A 
 
 If a game stays at 60 FPS despite a global cap of 141, check **Graphics > Program Settings**. An old profile may still enforce its own cap. In that case, restoring the global value for that game removes the limit.
 
-For DLSS, leave **DLSS Override > Model Presets** on **Recommended**. If performance drops on an RTX 20 or 30 series card, switch back to the default for that game and compare frame rates in the same spot using the same save.
+DLSS works independently of G-SYNC. In supported games, the **Recommended** DLSS override picks a model based on the quality mode. [NVIDIA notes that DLSS 4.5 models](https://www.nvidia.com/en-us/geforce/forums/geforce-graphics-cards/5/580689/dlss-45-super-resolution-faq-updated-jan-14/) can have a larger performance impact on RTX 20 and 30 series cards. If performance drops, compare the same scene with DLSS 4.0 preset K if available.
 
-For a benchmark like **3DMark**, turn off **Vertical Sync** and **Max Frame Rate** in the benchmark’s profile. Otherwise, two cards capable of exceeding 141 FPS could both end up showing 141.
+For comparable **3DMark** scores, remove any frame rate caps and [temporarily disable G-SYNC and V-Sync as UL recommends](https://support.benchmarks.ul.com/support/solutions/articles/44001788420-3dmark-warns-me-that-g-sync-is-enabled-but-i-don-t-have-a-g-sync-compatible-monitor). Restore the gaming settings after the test.
