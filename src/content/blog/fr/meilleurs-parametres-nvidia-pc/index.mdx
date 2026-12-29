@@ -11,9 +11,29 @@ draft: false
 import FpsCapCalculator from "~/components/mdx/FpsCapCalculator.astro";
 import SyncModesDiagram from "~/components/mdx/SyncModesDiagram.astro";
 
-Pour jouer avec G-SYNC sur un écran 144 Hz, un bon point de départ consiste à **activer la V-Sync dans le pilote** et à **limiter le jeu à 141 FPS**. La limite définie dans NVIDIA App reste active même si le menu du jeu indique « Illimité ».
+## Les réglages en bref
 
-Pourquoi garder ces trois images de marge ? À 100 FPS, un écran G-SYNC peut suivre le rythme du jeu en passant à 100 Hz. À 160 FPS, ce même écran reste limité à 144 Hz. Si la carte graphique envoie une nouvelle image alors que l’écran affiche encore la précédente, une partie du décor paraît décalée. C’est particulièrement visible sur les contours d’une porte quand la caméra tourne.
+**Panneau de configuration NVIDIA**
+
+- Fréquence de rafraîchissement → **maximum disponible** à la résolution native
+- G-SYNC → **activé pour le mode plein écran**
+
+**NVIDIA App > Graphismes > Paramètres globaux**
+
+- Synchronisation verticale et mode de faible latence → **Activé** pour les deux
+- Fréquence d’images maximale → **141 FPS à 144 Hz**, **162 FPS à 165 Hz**, **235 FPS à 240 Hz**. Pour les autres écrans, retirer 3 FPS, ou 5 à partir de 200 Hz.
+- Gestion de l’alimentation → **Normal**
+- Remplacement DLSS > Préréglages de modèle → **Recommandé**
+
+**Dans le jeu**
+
+- NVIDIA Reflex → **Activé** si disponible
+- Limite de FPS → **Illimité**
+- V-Sync → **Désactivé** en plein écran. En mode fenêtré ou sans bordure, l’activer si l’image se déchire encore.
+
+## Pourquoi limiter un jeu à 141 FPS sur un écran 144 Hz ?
+
+À 100 FPS, un écran G-SYNC peut suivre le rythme du jeu en passant à 100 Hz. À 160 FPS, ce même écran reste limité à 144 Hz. Si la carte graphique envoie une nouvelle image alors que l’écran affiche encore la précédente, une partie du décor paraît décalée. C’est particulièrement visible sur les contours d’une porte quand la caméra tourne.
 
 La synchronisation verticale (V-Sync) évite cette déchirure. En revanche, si la carte graphique doit attendre le prochain rafraîchissement, un mouvement de souris peut apparaître à l’écran avec un léger retard. La marge de 3 FPS réduit le risque d’atteindre cette limite.
 

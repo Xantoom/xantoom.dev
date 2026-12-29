@@ -11,9 +11,29 @@ draft: false
 import FpsCapCalculator from "~/components/mdx/FpsCapCalculator.astro";
 import SyncModesDiagram from "~/components/mdx/SyncModesDiagram.astro";
 
-For a 144 Hz G-SYNC monitor, a good starting point is to **enable V-Sync in the driver** and **cap the frame rate at 141 FPS**. The NVIDIA App cap still applies even when the game’s frame rate setting reads “Unlimited.”
+## Settings at a glance
 
-Why leave those three frames of headroom? At 100 FPS, a G-SYNC monitor can drop to 100 Hz to match the game. At 160 FPS, that same monitor can only go up to 144 Hz. If the graphics card switches to a new frame while the monitor is still drawing the previous one, part of the scene looks out of line. It’s easy to spot along the edge of a doorway as the camera pans.
+**NVIDIA Control Panel**
+
+- Refresh rate → **highest available** at native resolution
+- G-SYNC → **Enable for full screen mode**
+
+**NVIDIA App > Graphics > Global Settings**
+
+- Vertical Sync and Low Latency Mode → **On** for both
+- Max Frame Rate → **141 FPS at 144 Hz**, **162 at 165 Hz**, **235 at 240 Hz**. For other refresh rates, subtract 3 FPS, or 5 at 200 Hz and above.
+- Power Management Mode → **Normal**
+- DLSS Override > Model Presets → **Recommended**
+
+**In the game**
+
+- NVIDIA Reflex → **On** if available
+- Frame rate limit → **Unlimited**
+- V-Sync → **Off** in fullscreen. In windowed or borderless mode, turn it on if tearing persists.
+
+## Why cap a game at 141 FPS on a 144 Hz monitor?
+
+At 100 FPS, a G-SYNC monitor can drop to 100 Hz to match the game. At 160 FPS, that same monitor can only go up to 144 Hz. If the graphics card switches to a new frame while the monitor is still drawing the previous one, part of the scene looks out of line. It’s easy to spot along the edge of a doorway as the camera pans.
 
 Vertical sync (V-Sync) prevents tearing. Waiting for the next refresh, however, can delay the moment a mouse movement shows up on screen. Leaving 3 FPS of headroom helps keep the game from hitting that limit.
 
