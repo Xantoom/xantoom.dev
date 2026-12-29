@@ -42,7 +42,30 @@ const t = useTranslations(props.locale);
 </html>
 
 <script>
-  // Tooltips (data-tip), and menus under their button where the browser cannot anchor them.
-  import { enhance } from "xantoom-design/js";
-  enhance();
+  // Minimal progressive enhancement: native .x-tabs switching and .x-to-top visibility on scroll.
+  for (const root of document.querySelectorAll<HTMLElement>(".x-tabs")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const activate = (index: number) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => activate(i));
+    });
+  }
+
+  const toTop = document.querySelector<HTMLElement>(".x-to-top");
+  if (toTop) {
+    const update = () =>
+      toTop.toggleAttribute("data-shown", window.scrollY > window.innerHeight * 1.5);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
 </script>

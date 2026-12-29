@@ -1,4 +1,22 @@
-/* Form controls, only on the pages that have some. The order repeats global.css, whichever loads first. */
-@layer reset, x, tokens, base, prose, utilities;
-
-@import "xantoom-design/components/forms.css";
+/* Form controls, only on the pages that have some. */
+@layer x {
+  .x-input {
+    width: 100%;
+    min-height: 2.4rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--x-radius-sm);
+    border: 1px solid var(--x-control-border);
+    background: var(--x-raised);
+    color: var(--x-fg);
+    font: inherit;
+    font-size: var(--x-text-sm);
+  }
+  .x-input::placeholder {
+    color: var(--x-fg-muted);
+  }
+  .x-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+}

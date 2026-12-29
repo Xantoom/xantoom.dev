@@ -6,7 +6,24 @@
  * - Section anchors on h2/h3 headings that copy the section's address (copies())
  * - Native <dialog> lightbox for <Figure> images
  */
-import { copies } from "xantoom-design/extras.js";
+function wireCopies(root: HTMLElement): void {
+  for (const el of root.querySelectorAll<HTMLElement>(".x-code-copy, .x-anchor")) {
+    el.addEventListener("click", async (event) => {
+      const isAnchor = el.classList.contains("x-anchor");
+      if (isAnchor) event.preventDefault();
+      const text = isAnchor
+        ? new URL((el as HTMLAnchorElement).getAttribute("href") ?? "", window.location.href).href
+        : (el.closest(".x-code")?.querySelector("pre")?.textContent ?? "");
+      try {
+        await navigator.clipboard.writeText(text);
+        el.setAttribute("data-done", "");
+        setTimeout(() => el.removeAttribute("data-done"), 1800);
+      } catch {
+        // Clipboard unavailable.
+      }
+    });
+  }
+}
 
 const ICONS = {
   copy: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>',
@@ -85,7 +102,7 @@ export function initCodeCopy(): void {
     anchor.innerHTML = svg(ICONS.link, 16) + svg(ICONS.check, 16);
     heading.append(anchor);
   }
-  copies(prose);
+  wireCopies(prose);
 
   // 4. One lightbox (a design-system x-dialog, sized in prose.css) for every <Figure>: its picture is the button that opens it.
   const zoomButtons = prose.querySelectorAll<HTMLButtonElement>("[data-figure-zoom]");

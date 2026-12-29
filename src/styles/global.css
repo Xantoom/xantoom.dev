@@ -1,46 +1,113 @@
 /*
- * The Xantoom design system (xantoom-design) provides the tokens, reset, base styles and utilities (its foundation),
- * and the component families every page uses, in the `x` layer. This file holds only what is specific to this site.
- * Use the `--x-*` tokens; see the xantoom-design skill.
- * The site's reset sits below the design system, everything else above it.
+ * xantoom-design v1.0.1 provides the Catppuccin + Geist tokens and per-app themes (tokens.css + themes/all.css).
+ * ui.css holds the minimal static CSS components used by this Astro site (zero React runtime).
  */
 @layer reset, x, tokens, base, prose, utilities;
 
-@import "xantoom-design/foundation";
-/* Each app's theme, for its own page (data-x-theme on <html>, set by ProjectPage). */
+@import "xantoom-design/tokens.css";
 @import "xantoom-design/themes/all.css";
-@import "xantoom-design/components/actions.css";
-@import "xantoom-design/components/content.css";
-@import "xantoom-design/components/navigation.css";
-@import "xantoom-design/components/overlays.css";
-@import "xantoom-design/components/prose.css";
-@import "xantoom-design/components/site.css";
+@import "./ui.css";
 
 /* ---------------------------------------------------------------- tokens */
 @layer tokens {
   :root {
     /* Self-hosted by the Astro Fonts API (astro.config.mjs). */
-    --x-font-sans: var(--font-geist), system-ui, sans-serif;
-    --x-font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+    --font-sans: var(--font-geist), system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
 
-    /* The design system's site bar. */
+    /* Semantic aliases for existing site styles */
+    --x-bg: var(--background);
+    --x-surface: var(--secondary);
+    --x-raised: var(--card);
+    --x-line: var(--border);
+    --x-line-strong: var(--border-strong);
+    --x-control-border: var(--input);
+    --x-fg: var(--foreground);
+    --x-fg-muted: var(--muted-foreground);
+    --x-fg-faint: var(--fg-faint);
+    --x-overlay: var(--overlay);
+    --x-success: var(--success);
+    --x-warning: var(--warning);
+    --x-danger: var(--destructive);
+    --x-info: var(--info);
+    --x-series-1: var(--chart-1);
+    --x-series-2: var(--chart-2);
+    --x-series-3: var(--chart-3);
+    --x-series-4: var(--chart-4);
+    --x-series-5: var(--chart-5);
+    --x-series-6: var(--chart-6);
+    --x-accent: var(--accent-text);
+    --x-fill: var(--fill-gradient);
+    --x-fill-solid: var(--primary);
+    --x-on-fill: var(--primary-foreground);
+    --x-brand: var(--brand-gradient);
+    --x-font-sans: var(--font-sans);
+    --x-font-mono: var(--font-mono);
+    --x-weight-regular: 400;
+    --x-weight-medium: 500;
+    --x-weight-bold: 600;
+    --x-text-xs: 0.75rem;
+    --x-text-sm: 0.875rem;
+    --x-text-md: 1rem;
+    --x-text-lg: 1.125rem;
+    --x-text-xl: 1.25rem;
+    --x-text-3xl: 1.875rem;
+    --x-text-5xl: 3.25rem;
+    --x-leading: 1.6;
+    --x-space-0-5: 0.125rem;
+    --x-space-1: 0.25rem;
+    --x-space-1-5: 0.375rem;
+    --x-space-2: 0.5rem;
+    --x-space-3: 0.75rem;
+    --x-space-4: 1rem;
+    --x-space-6: 1.5rem;
+    --x-space-10: 2.5rem;
+    --x-space-16: 4rem;
+    --x-radius-xs: calc(var(--radius) * 0.4);
+    --x-radius-sm: calc(var(--radius) * 0.8);
+    --x-radius-md: calc(var(--radius) * 1.2);
+    --x-radius-lg: calc(var(--radius) * 1.6);
+    --x-size-control: 2.5rem;
+    --x-size-container: 76rem;
+    --x-duration-fast: 160ms;
+    --x-duration-base: 240ms;
+    --x-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --x-shadow-sm: var(--shadow-sm);
+    --x-shadow-md: var(--shadow-md);
+    --x-shadow-lg: var(--shadow-lg);
+
     --header-h: 4rem;
     --measure: 70ch;
   }
 
-  /* Vixeeny is a native program outside the design system, which has no theme for it: its page takes lavender here,
-     solid, as its graphite logo would vanish as a button. */
+  /* Vixeeny is a native program outside the web design system: lavender accent on its project page. */
   :root[data-x-theme="vixeeny"] {
-    --x-brand-1: #43464f;
-    --x-brand-2: #2e3038;
-    --x-brand-3: #1c1d23;
-    --x-fill-1: light-dark(#7287fd, #b7bdf8);
-    --x-fill-2: light-dark(#7287fd, #b7bdf8);
-    --x-fill-3: light-dark(#7287fd, #b7bdf8);
-    --x-fill-solid: light-dark(#7287fd, #b7bdf8);
-    --x-on-fill: #181926;
-    --x-accent: light-dark(#5160b7, #b7bdf8);
-    --x-radius: 0.9;
+    --brand-1: #43464f;
+    --brand-2: #2e3038;
+    --brand-3: #1c1d23;
+    --brand-gradient: linear-gradient(115deg, #43464f, #2e3038 48%, #1c1d23);
+    --primary: #7287fd;
+    --primary-foreground: #181926;
+    --fill-gradient: linear-gradient(115deg, #7287fd, #7287fd);
+    --accent-text: #5160b7;
+    --ring: #5160b7;
+    --radius: 0.5625rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-x-theme="vixeeny"]:not([data-theme="light"]) {
+      --primary: #b7bdf8;
+      --fill-gradient: linear-gradient(115deg, #b7bdf8, #b7bdf8);
+      --accent-text: #b7bdf8;
+      --ring: #b7bdf8;
+    }
+  }
+
+  :root[data-x-theme="vixeeny"][data-theme="dark"] {
+    --primary: #b7bdf8;
+    --fill-gradient: linear-gradient(115deg, #b7bdf8, #b7bdf8);
+    --accent-text: #b7bdf8;
+    --ring: #b7bdf8;
   }
 }
 
@@ -65,6 +132,8 @@
     background: none;
     border: 0;
     padding: 0;
+    font: inherit;
+    color: inherit;
   }
   p,
   h1,
@@ -85,6 +154,9 @@
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
     scrollbar-gutter: stable;
     caret-color: var(--x-accent);
+    background-color: var(--x-bg);
+    color: var(--x-fg);
+    font-family: var(--x-font-sans);
   }
 
   body {
@@ -92,7 +164,6 @@
     display: flex;
     flex-direction: column;
     font-size: var(--x-text-md);
-    /* Never below what the design system sets for scripts that need taller lines. */
     line-height: max(1.6, var(--x-leading));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -103,10 +174,19 @@
     flex: 1;
   }
 
-  /* The site's own links. This layer is over the design system's: its components keep their colours. */
   a:not([class*="x-"], .x-site-footer a) {
     color: inherit;
     text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 
   .icon {
@@ -115,8 +195,6 @@
     height: var(--icon-size, 1.125rem);
   }
 
-  /* A small text link still gets 24 px to aim at, and 44 on touch (the design system's x-touch-target, which this
-     site's link reset would not let through). */
   .tap {
     position: relative;
     display: inline-flex;
@@ -132,7 +210,6 @@
     }
   }
 
-  /* Small secondary label: sentence case, same family as the text around it. */
   .label {
     font-size: var(--x-text-sm);
     font-weight: var(--x-weight-medium);

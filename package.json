@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "preview:cf": "wrangler dev",
     "check": "astro sync && bun check --no-script --runExternalCode",
-    "lint": "bun lint --no-script && xantoom-design lint",
+    "lint": "bun lint --no-script",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "verify": "bun run fmt:check && bun run lint && bun run check && bun run build",
@@ -23,7 +23,7 @@
     "@astrojs/sitemap": "3.7.8",
     "astro": "7.5.2",
     "sharp": "0.35.6",
-    "xantoom-design": "github:Xantoom/xantoom-design#v0.30.0"
+    "xantoom-design": "github:Xantoom/xantoom-design#v1.0.1"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "0.6.0",
