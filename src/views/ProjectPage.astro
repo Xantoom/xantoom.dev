@@ -215,19 +215,11 @@ const jsonLd = {
 </script>
 
 <style>
-  /* Clean surface header band with a crisp top brand gradient hairline. */
+  /* Clean surface header band tinted subtly with the project's accent. */
   .hero {
     position: relative;
     border-bottom: 1px solid var(--x-line);
-    background: var(--x-surface);
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 3px;
-      background: linear-gradient(90deg, var(--p-a), var(--p-b));
-    }
+    background: color-mix(in oklab, var(--p-a) 5%, var(--x-surface));
   }
 
   .hero-inner {

@@ -125,8 +125,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.2rem 0.55rem;
-    border-radius: var(--x-radius-xs);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
     border: 1px solid var(--x-line);
     background: var(--x-surface);
     color: var(--x-fg-muted);
@@ -134,11 +134,26 @@
     font-weight: var(--x-weight-medium);
     line-height: 1.3;
     text-decoration: none;
+    transition:
+      background-color var(--x-duration-fast) var(--x-ease-out),
+      border-color var(--x-duration-fast) var(--x-ease-out),
+      color var(--x-duration-fast) var(--x-ease-out);
+  }
+  button.x-chip,
+  a.x-chip {
+    min-height: 2rem;
+    padding-inline: 0.8rem;
+  }
+  button.x-chip:hover,
+  a.x-chip:hover {
+    color: var(--x-fg);
+    border-color: var(--x-line-strong);
+    background: var(--x-raised);
   }
   .x-chip[aria-pressed="true"],
   .x-chip[data-active] {
-    border-color: color-mix(in oklab, var(--x-accent) 40%, transparent);
-    background: color-mix(in oklab, var(--x-accent) 12%, var(--x-surface));
+    border-color: color-mix(in oklab, var(--x-accent) 45%, transparent);
+    background: color-mix(in oklab, var(--x-accent) 8%, var(--x-raised));
     color: var(--x-accent);
   }
 
@@ -474,8 +489,12 @@
     display: grid;
     place-items: center;
     opacity: 0;
+    transform: translateY(8px);
     pointer-events: none;
-    transition: opacity var(--x-duration-fast) var(--x-ease-out);
+    transition:
+      opacity var(--x-duration-base) var(--x-ease-out),
+      transform var(--x-duration-base) var(--x-ease-out),
+      border-color var(--x-duration-fast) var(--x-ease-out);
   }
   .x-to-top::before {
     content: "↑";
@@ -483,6 +502,10 @@
   }
   .x-to-top[data-shown] {
     opacity: 1;
+    transform: translateY(0);
     pointer-events: auto;
+  }
+  .x-to-top:hover {
+    border-color: var(--x-line-strong);
   }
 }

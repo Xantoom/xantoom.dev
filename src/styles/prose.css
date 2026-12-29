@@ -2,9 +2,14 @@
 @layer prose {
   /* Its size is the design system's long reading (x-prose: --x-text-lg, 18 px). */
   .prose {
+    font-size: var(--x-text-lg);
     line-height: 1.75;
     color: var(--x-fg);
     max-width: var(--measure);
+
+    & p {
+      text-wrap: pretty;
+    }
 
     & > * + * {
       margin-top: 1.25em;
@@ -14,7 +19,14 @@
     & h3,
     & h4 {
       position: relative;
-      scroll-margin-top: calc(var(--header-h) + 1.5rem);
+      scroll-margin-top: calc(var(--header-h) + 1.75rem);
+      border-radius: var(--x-radius-xs);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      & :is(h2, h3, h4):target {
+        animation: heading-flash 1100ms var(--x-ease-out);
+      }
     }
 
     & h2 {
@@ -167,6 +179,15 @@
     /* Code blocks are the design system's .x-code. */
     & pre code {
       font-variant-ligatures: none;
+    }
+  }
+
+  @keyframes heading-flash {
+    0% {
+      color: var(--x-accent);
+    }
+    100% {
+      color: inherit;
     }
   }
 

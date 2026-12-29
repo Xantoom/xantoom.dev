@@ -2,21 +2,75 @@
 @layer x {
   .x-input {
     width: 100%;
-    min-height: 2.4rem;
-    padding: 0.45rem 0.75rem;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.8rem;
     border-radius: var(--x-radius-sm);
     border: 1px solid var(--x-control-border);
     background: var(--x-raised);
     color: var(--x-fg);
     font: inherit;
     font-size: var(--x-text-sm);
+    transition:
+      border-color var(--x-duration-fast) var(--x-ease-out),
+      box-shadow var(--x-duration-fast) var(--x-ease-out),
+      background-color var(--x-duration-fast) var(--x-ease-out);
+  }
+  .x-input:hover {
+    border-color: var(--x-line-strong);
+  }
+  .x-input:focus-visible {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 25%, transparent);
   }
   .x-input::placeholder {
-    color: var(--x-fg-muted);
+    color: var(--x-fg-faint);
   }
+  .x-input[type="search"]::-webkit-search-cancel-button,
+  .x-input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   .x-search {
     position: relative;
     display: flex;
     align-items: center;
+  }
+  .x-search > :first-child {
+    position: absolute;
+    left: 0.75rem;
+    pointer-events: none;
+    color: var(--x-fg-faint);
+    transition: color var(--x-duration-fast) var(--x-ease-out);
+  }
+  .x-search:focus-within > :first-child {
+    color: var(--x-accent);
+  }
+  .x-search > .x-input {
+    padding-inline: 2.35rem 2.25rem;
+  }
+  .x-search > [data-clear] {
+    position: absolute;
+    right: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--x-radius-xs);
+    color: var(--x-fg-muted);
+    transition:
+      opacity var(--x-duration-fast) var(--x-ease-out),
+      color var(--x-duration-fast) var(--x-ease-out),
+      background-color var(--x-duration-fast) var(--x-ease-out);
+  }
+  .x-search > [data-clear]:hover {
+    color: var(--x-fg);
+    background: color-mix(in oklab, var(--x-fg) 8%, transparent);
+  }
+  .x-search:has(input:placeholder-shown) > [data-clear] {
+    opacity: 0;
+    pointer-events: none;
   }
 }

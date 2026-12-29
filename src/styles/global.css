@@ -4,8 +4,8 @@
  */
 @layer reset, x, tokens, base, prose, utilities;
 
-@import "xantoom-design/tokens.css";
-@import "xantoom-design/themes/all.css";
+@import "xantoom-design/tokens.css" layer(tokens);
+@import "xantoom-design/themes/all.css" layer(tokens);
 @import "./ui.css";
 
 /* ---------------------------------------------------------------- tokens */
@@ -37,10 +37,14 @@
     --x-series-5: var(--chart-5);
     --x-series-6: var(--chart-6);
     --x-accent: var(--accent-text);
+    --x-accent-hover: color-mix(in oklab, var(--accent-text) 82%, var(--foreground));
     --x-fill: var(--fill-gradient);
     --x-fill-solid: var(--primary);
     --x-on-fill: var(--primary-foreground);
     --x-brand: var(--brand-gradient);
+    --x-brand-1: var(--brand-1);
+    --x-brand-2: var(--brand-2);
+    --x-brand-3: var(--brand-3);
     --x-font-sans: var(--font-sans);
     --x-font-mono: var(--font-mono);
     --x-weight-regular: 400;
@@ -69,6 +73,7 @@
     --x-radius-lg: calc(var(--radius) * 1.6);
     --x-size-control: 2.5rem;
     --x-size-container: 76rem;
+    --x-gutter: var(--x-space-6);
     --x-duration-fast: 160ms;
     --x-duration-base: 240ms;
     --x-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -77,7 +82,7 @@
     --x-shadow-lg: var(--shadow-lg);
 
     --header-h: 4rem;
-    --measure: 70ch;
+    --measure: 68ch;
   }
 
   /* Vixeeny is a native program outside the web design system: lavender accent on its project page. */
@@ -159,6 +164,12 @@
     font-family: var(--x-font-sans);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     min-height: 100dvh;
     display: flex;
@@ -172,6 +183,7 @@
 
   main {
     flex: 1;
+    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
   }
 
   a:not([class*="x-"], .x-site-footer a) {
