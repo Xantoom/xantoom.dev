@@ -1,4 +1,6 @@
 /* Site-local static CSS primitives for xantoom.dev (tokens come from xantoom-design/tokens.css). */
+@layer reset, x, tokens, base, prose, utilities;
+
 @layer x {
   .x-visually-hidden {
     position: absolute;

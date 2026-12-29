@@ -1,4 +1,6 @@
 /* The status page (404). */
+@layer reset, x, tokens, base, prose, utilities;
+
 @layer x {
   .x-status-page {
     display: flex;
