@@ -5,7 +5,7 @@ description: Application native de capture d'écran et d'enregistrement vidéo p
 status: stable
 order: 3
 logo: vixeeny
-colors: ["#7287fd", "#b7bdf8"]
+colors: ["#6c7086", "#bac2de"]
 repo: https://github.com/Xantoom/Vixeeny
 license: GPL-3.0 ou ultérieure
 platforms: [windows]

@@ -5,7 +5,7 @@ description: A native screenshot and screen recording app for Windows 10 and 11,
 status: stable
 order: 3
 logo: vixeeny
-colors: ["#7287fd", "#b7bdf8"]
+colors: ["#6c7086", "#bac2de"]
 repo: https://github.com/Xantoom/Vixeeny
 license: GPL-3.0 or later
 platforms: [windows]

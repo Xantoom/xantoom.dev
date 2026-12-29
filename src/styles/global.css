@@ -85,34 +85,36 @@
     --measure: 68ch;
   }
 
-  /* Vixeeny is a native program outside the web design system: lavender accent on its project page. */
+  /* Vixeeny is a native program outside the web design system: neutral monochrome charcoal/white accent. */
   :root[data-x-theme="vixeeny"] {
     --brand-1: #43464f;
     --brand-2: #2e3038;
     --brand-3: #1c1d23;
     --brand-gradient: linear-gradient(115deg, #43464f, #2e3038 48%, #1c1d23);
-    --primary: #7287fd;
-    --primary-foreground: #181926;
-    --fill-gradient: linear-gradient(115deg, #7287fd, #7287fd);
-    --accent-text: #5160b7;
-    --ring: #5160b7;
+    --primary: #2e3038;
+    --primary-foreground: #f4f5f7;
+    --fill-gradient: linear-gradient(115deg, #3c3f49, #262830);
+    --accent-text: #383b45;
+    --ring: #43464f;
     --radius: 0.5625rem;
   }
 
   @media (prefers-color-scheme: dark) {
     :root[data-x-theme="vixeeny"]:not([data-theme="light"]) {
-      --primary: #b7bdf8;
-      --fill-gradient: linear-gradient(115deg, #b7bdf8, #b7bdf8);
-      --accent-text: #b7bdf8;
-      --ring: #b7bdf8;
+      --primary: #e4e7ee;
+      --primary-foreground: #181926;
+      --fill-gradient: linear-gradient(115deg, #f2f4f8, #d8dce6);
+      --accent-text: #e2e5ed;
+      --ring: #cfd4e0;
     }
   }
 
   :root[data-x-theme="vixeeny"][data-theme="dark"] {
-    --primary: #b7bdf8;
-    --fill-gradient: linear-gradient(115deg, #b7bdf8, #b7bdf8);
-    --accent-text: #b7bdf8;
-    --ring: #b7bdf8;
+    --primary: #e4e7ee;
+    --primary-foreground: #181926;
+    --fill-gradient: linear-gradient(115deg, #f2f4f8, #d8dce6);
+    --accent-text: #e2e5ed;
+    --ring: #cfd4e0;
   }
 }
 
